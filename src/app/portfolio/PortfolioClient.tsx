@@ -11,7 +11,10 @@ interface PortfolioClientProps {
   featuredProjects: Project[];
 }
 
-export default function PortfolioClient({ projects, featuredProjects }: PortfolioClientProps) {
+export default function PortfolioClient({
+  projects,
+  featuredProjects,
+}: PortfolioClientProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -32,8 +35,8 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
     if (selectedCategory === 'All') {
       return projects;
     }
-    return projects.filter(project => 
-      project.category?.data?.attributes?.name === selectedCategory
+    return projects.filter(
+      project => project.category?.data?.attributes?.name === selectedCategory
     );
   }, [projects, selectedCategory]);
 
@@ -57,8 +60,9 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
               Our Portfolio
             </h1>
             <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
-              Discover the innovative solutions we&apos;ve built for our clients. 
-              Each project represents our commitment to excellence and technical expertise.
+              Discover the innovative solutions we&apos;ve built for our
+              clients. Each project represents our commitment to excellence and
+              technical expertise.
             </p>
           </div>
         </div>
@@ -77,7 +81,7 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-            {featuredProjects.map((project) => (
+            {featuredProjects.map(project => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -104,7 +108,7 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
           {/* Category Filter */}
           {categories.length > 1 && (
             <div className="flex flex-wrap justify-center gap-4 mb-12">
-              {categories.map((category) => (
+              {categories.map(category => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
@@ -122,7 +126,7 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
 
           {/* Projects Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map(project => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -135,15 +139,26 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
           {filteredProjects.length === 0 && (
             <div className="text-center py-12">
               <div className="w-24 h-24 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-12 h-12 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                <svg
+                  className="w-12 h-12 text-secondary-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                  />
                 </svg>
               </div>
               <h3 className="text-xl font-semibold text-secondary-900 mb-2">
                 No projects found
               </h3>
               <p className="text-secondary-600 mb-6">
-                No projects match the selected category. Try selecting a different category.
+                No projects match the selected category. Try selecting a
+                different category.
               </p>
               <button
                 onClick={() => setSelectedCategory('All')}
@@ -164,7 +179,8 @@ export default function PortfolioClient({ projects, featuredProjects }: Portfoli
               Ready to Start Your Project?
             </h2>
             <p className="text-xl text-secondary-300 mb-8 max-w-2xl mx-auto">
-              Let&apos;s discuss how we can help you achieve similar results for your business.
+              Let&apos;s discuss how we can help you achieve similar results for
+              your business.
             </p>
             <Link href="/contact" className="btn-primary px-8 py-3 text-lg">
               Get Started Today

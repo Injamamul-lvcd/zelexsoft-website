@@ -2,7 +2,7 @@
 
 import Image, { ImageProps } from 'next/image';
 import { useState, useEffect } from 'react';
-import { getStrapiMediaUrl } from '@/lib/strapi';
+import { getStrapiMediaUrl } from '@/lib/strapi-client';
 import { generateBlurDataURL, placeholders } from '@/lib/placeholder';
 
 interface OptimizedImageProps extends Omit<ImageProps, 'src'> {
@@ -65,7 +65,7 @@ export default function OptimizedImage({
       {isLoading && placeholder === 'blur' && (
         <div className="absolute inset-0 bg-gray-200 animate-pulse" />
       )}
-      
+
       <Image
         src={imageSrc}
         alt={alt}
@@ -74,7 +74,7 @@ export default function OptimizedImage({
         loading={shouldLazyLoad ? 'lazy' : 'eager'}
         placeholder={placeholder}
         blurDataURL={
-          blurDataURL || 
+          blurDataURL ||
           (placeholder === 'blur' ? getDefaultBlurDataURL() : undefined)
         }
         onError={handleError}

@@ -3,11 +3,13 @@ import { submitContactForm } from '@/lib/strapi';
 import { ContactFormData } from '@/types/strapi';
 
 // Email notification function (placeholder - implement with your preferred email service)
-async function sendEmailNotification(contactData: ContactFormData & { submittedAt: string }) {
+async function sendEmailNotification(
+  contactData: ContactFormData & { submittedAt: string }
+) {
   // This is a placeholder for email notification
   // In production, you would integrate with services like:
   // - SendGrid, Mailgun, AWS SES, Resend, etc.
-  
+
   console.log('📧 New contact form submission:', {
     name: contactData.name,
     email: contactData.email,
@@ -48,13 +50,20 @@ async function sendEmailNotification(contactData: ContactFormData & { submittedA
 }
 
 // Validation schema for contact form
-function validateContactForm(data: any): { isValid: boolean; errors: string[] } {
+function validateContactForm(data: any): {
+  isValid: boolean;
+  errors: string[];
+} {
   const errors: string[] = [];
-  
-  if (!data.name || typeof data.name !== 'string' || data.name.trim().length < 2) {
+
+  if (
+    !data.name ||
+    typeof data.name !== 'string' ||
+    data.name.trim().length < 2
+  ) {
     errors.push('Name is required and must be at least 2 characters long');
   }
-  
+
   if (!data.email || typeof data.email !== 'string') {
     errors.push('Email is required');
   } else {
@@ -63,20 +72,24 @@ function validateContactForm(data: any): { isValid: boolean; errors: string[] } 
       errors.push('Please provide a valid email address');
     }
   }
-  
-  if (!data.message || typeof data.message !== 'string' || data.message.trim().length < 10) {
+
+  if (
+    !data.message ||
+    typeof data.message !== 'string' ||
+    data.message.trim().length < 10
+  ) {
     errors.push('Message is required and must be at least 10 characters long');
   }
-  
+
   // Optional fields validation
   if (data.company && typeof data.company !== 'string') {
     errors.push('Company name must be a string');
   }
-  
+
   if (data.serviceInterest && typeof data.serviceInterest !== 'string') {
     errors.push('Service interest must be a string');
   }
-  
+
   return {
     isValid: errors.length === 0,
     errors,
@@ -92,7 +105,7 @@ function checkRateLimit(ip: string): { allowed: boolean; resetTime?: number } {
   const now = Date.now();
   const key = `contact_${ip}`;
   const record = rateLimitStore.get(key);
-  
+
   if (!record || now > record.resetTime) {
     // Reset or create new record
     rateLimitStore.set(key, {
@@ -101,27 +114,32 @@ function checkRateLimit(ip: string): { allowed: boolean; resetTime?: number } {
     });
     return { allowed: true };
   }
-  
+
   if (record.count >= RATE_LIMIT_MAX_REQUESTS) {
     return { allowed: false, resetTime: record.resetTime };
   }
-  
+
   // Increment count
   record.count++;
   rateLimitStore.set(key, record);
-  
+
   return { allowed: true };
 }
 
 export async function POST(request: NextRequest) {
   try {
     // Get client IP for rate limiting
-    const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown';
-    
+    const ip =
+      request.headers.get('x-forwarded-for') ||
+      request.headers.get('x-real-ip') ||
+      'unknown';
+
     // Check rate limit
     const rateLimit = checkRateLimit(ip);
     if (!rateLimit.allowed) {
-      const resetTime = rateLimit.resetTime ? new Date(rateLimit.resetTime).toISOString() : 'unknown';
+      const resetTime = rateLimit.resetTime
+        ? new Date(rateLimit.resetTime).toISOString()
+        : 'unknown';
       return NextResponse.json(
         {
           error: 'Too many requests. Please try again later.',
@@ -130,10 +148,10 @@ export async function POST(request: NextRequest) {
         { status: 429 }
       );
     }
-    
+
     // Parse request body
     const body = await request.json();
-    
+
     // Validate form data
     const validation = validateContactForm(body);
     if (!validation.isValid) {
@@ -145,7 +163,7 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    
+
     // Sanitize and prepare data
     const contactData: ContactFormData = {
       name: body.name.trim(),
@@ -154,7 +172,7 @@ export async function POST(request: NextRequest) {
       message: body.message.trim(),
       serviceInterest: body.serviceInterest?.trim() || undefined,
     };
-    
+
     // Add metadata
     const submissionData = {
       ...contactData,
@@ -163,10 +181,10 @@ export async function POST(request: NextRequest) {
       ipAddress: ip,
       userAgent: request.headers.get('user-agent') || 'unknown',
     };
-    
+
     // Submit to Strapi
     const result = await submitContactForm(submissionData);
-    
+
     if (result.success) {
       // Send email notification (async, don't wait for it)
       sendEmailNotification({
@@ -179,7 +197,8 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: 'Thank you for your message! We\'ll get back to you within 24 hours.',
+        message:
+          "Thank you for your message! We'll get back to you within 24 hours.",
         data: {
           id: result.data?.data?.id,
           submittedAt: submissionData.submittedAt,
@@ -190,12 +209,14 @@ export async function POST(request: NextRequest) {
     }
   } catch (error: any) {
     console.error('Contact form submission error:', error);
-    
+
     // Don't expose internal errors to client
     return NextResponse.json(
       {
-        error: 'We\'re experiencing technical difficulties. Please try again later or contact us directly.',
-        details: process.env.NODE_ENV === 'development' ? error.message : undefined,
+        error:
+          "We're experiencing technical difficulties. Please try again later or contact us directly.",
+        details:
+          process.env.NODE_ENV === 'development' ? error.message : undefined,
       },
       { status: 500 }
     );

@@ -12,7 +12,10 @@ const contactFormSchema = z.object({
     .string()
     .min(2, 'Name must be at least 2 characters long')
     .max(100, 'Name must be less than 100 characters')
-    .regex(/^[a-zA-Z\s'-]+$/, 'Name can only contain letters, spaces, hyphens, and apostrophes'),
+    .regex(
+      /^[a-zA-Z\s'-]+$/,
+      'Name can only contain letters, spaces, hyphens, and apostrophes'
+    ),
   email: z
     .string()
     .email('Please enter a valid email address')
@@ -22,10 +25,7 @@ const contactFormSchema = z.object({
     .max(100, 'Company name must be less than 100 characters')
     .optional()
     .or(z.literal('')),
-  serviceInterest: z
-    .string()
-    .optional()
-    .or(z.literal('')),
+  serviceInterest: z.string().optional().or(z.literal('')),
   message: z
     .string()
     .min(10, 'Message must be at least 10 characters long')
@@ -105,7 +105,9 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
       if (response.ok && result.success) {
         setSubmitStatus({
           type: 'success',
-          message: result.message || 'Thank you for your message! We\'ll get back to you within 24 hours.',
+          message:
+            result.message ||
+            "Thank you for your message! We'll get back to you within 24 hours.",
         });
         reset(); // Clear form on success
       } else {
@@ -115,7 +117,9 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
       console.error('Form submission error:', error);
       setSubmitStatus({
         type: 'error',
-        message: error.message || 'Something went wrong. Please try again or contact us directly.',
+        message:
+          error.message ||
+          'Something went wrong. Please try again or contact us directly.',
       });
     } finally {
       setIsSubmitting(false);
@@ -124,7 +128,10 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
   return (
     <div className={className}>
-      <h2 id="contact-form-heading" className="text-2xl font-bold text-secondary-900 mb-6">
+      <h2
+        id="contact-form-heading"
+        className="text-2xl font-bold text-secondary-900 mb-6"
+      >
         Send us a Message
       </h2>
 
@@ -140,12 +147,32 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
           <div className="flex items-start">
             <div className="flex-shrink-0">
               {submitStatus.type === 'success' ? (
-                <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  className="w-5 h-5 text-green-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
               ) : (
-                <svg className="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  className="w-5 h-5 text-red-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
               )}
             </div>
@@ -156,9 +183,9 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         </div>
       )}
 
-      <form 
-        onSubmit={handleSubmit(onSubmit)} 
-        className="space-y-6" 
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-6"
         noValidate
         aria-labelledby="contact-form-heading"
         role="form"
@@ -167,7 +194,10 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {/* Name Field */}
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-secondary-700 mb-2">
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-secondary-700 mb-2"
+            >
               Full Name *
             </label>
             <input
@@ -178,8 +208,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 errors.name
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : watchedValues.name && !errors.name
-                  ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
-                  : 'border-secondary-300'
+                    ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
+                    : 'border-secondary-300'
               }`}
               placeholder="Your full name"
               aria-invalid={errors.name ? 'true' : 'false'}
@@ -187,7 +217,11 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               autoComplete="name"
             />
             {errors.name && (
-              <p id="name-error" className="mt-1 text-sm text-red-600" role="alert">
+              <p
+                id="name-error"
+                className="mt-1 text-sm text-red-600"
+                role="alert"
+              >
                 {errors.name.message}
               </p>
             )}
@@ -195,7 +229,10 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
           {/* Email Field */}
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-secondary-700 mb-2">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-secondary-700 mb-2"
+            >
               Email Address *
             </label>
             <input
@@ -206,8 +243,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 errors.email
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : watchedValues.email && !errors.email
-                  ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
-                  : 'border-secondary-300'
+                    ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
+                    : 'border-secondary-300'
               }`}
               placeholder="your.email@example.com"
               aria-invalid={errors.email ? 'true' : 'false'}
@@ -215,7 +252,11 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               autoComplete="email"
             />
             {errors.email && (
-              <p id="email-error" className="mt-1 text-sm text-red-600" role="alert">
+              <p
+                id="email-error"
+                className="mt-1 text-sm text-red-600"
+                role="alert"
+              >
                 {errors.email.message}
               </p>
             )}
@@ -224,7 +265,10 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
         {/* Company Field */}
         <div>
-          <label htmlFor="company" className="block text-sm font-medium text-secondary-700 mb-2">
+          <label
+            htmlFor="company"
+            className="block text-sm font-medium text-secondary-700 mb-2"
+          >
             Company Name
           </label>
           <input
@@ -242,7 +286,11 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             autoComplete="organization"
           />
           {errors.company && (
-            <p id="company-error" className="mt-1 text-sm text-red-600" role="alert">
+            <p
+              id="company-error"
+              className="mt-1 text-sm text-red-600"
+              role="alert"
+            >
               {errors.company.message}
             </p>
           )}
@@ -250,7 +298,10 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
         {/* Service Interest Dropdown */}
         <div>
-          <label htmlFor="serviceInterest" className="block text-sm font-medium text-secondary-700 mb-2">
+          <label
+            htmlFor="serviceInterest"
+            className="block text-sm font-medium text-secondary-700 mb-2"
+          >
             Service Interest
           </label>
           <select
@@ -262,17 +313,23 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 : 'border-secondary-300'
             }`}
             aria-invalid={errors.serviceInterest ? 'true' : 'false'}
-            aria-describedby={errors.serviceInterest ? 'service-error' : undefined}
+            aria-describedby={
+              errors.serviceInterest ? 'service-error' : undefined
+            }
           >
             <option value="">Select a service (optional)</option>
-            {serviceOptions.map((service) => (
+            {serviceOptions.map(service => (
               <option key={service} value={service}>
                 {service}
               </option>
             ))}
           </select>
           {errors.serviceInterest && (
-            <p id="service-error" className="mt-1 text-sm text-red-600" role="alert">
+            <p
+              id="service-error"
+              className="mt-1 text-sm text-red-600"
+              role="alert"
+            >
               {errors.serviceInterest.message}
             </p>
           )}
@@ -280,7 +337,10 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
         {/* Message Field */}
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-secondary-700 mb-2">
+          <label
+            htmlFor="message"
+            className="block text-sm font-medium text-secondary-700 mb-2"
+          >
             Message *
           </label>
           <textarea
@@ -291,17 +351,23 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               errors.message
                 ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                 : watchedValues.message && !errors.message
-                ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
-                : 'border-secondary-300'
+                  ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
+                  : 'border-secondary-300'
             }`}
             placeholder="Tell us about your project, timeline, and any specific requirements..."
             aria-invalid={errors.message ? 'true' : 'false'}
-            aria-describedby={errors.message ? 'message-error message-help' : 'message-help'}
+            aria-describedby={
+              errors.message ? 'message-error message-help' : 'message-help'
+            }
           />
           <div className="mt-1 flex justify-between">
             <div>
               {errors.message && (
-                <p id="message-error" className="text-sm text-red-600" role="alert">
+                <p
+                  id="message-error"
+                  className="text-sm text-red-600"
+                  role="alert"
+                >
                   {errors.message.message}
                 </p>
               )}
@@ -324,12 +390,21 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             aria-invalid={errors.consent ? 'true' : 'false'}
             aria-describedby={errors.consent ? 'consent-error' : undefined}
           />
-          <label htmlFor="consent" className="ml-3 text-sm sm:text-base text-secondary-600 cursor-pointer">
-            I agree to be contacted by Zelexsoft regarding my inquiry. We respect your privacy and will never share your information with third parties. *
+          <label
+            htmlFor="consent"
+            className="ml-3 text-sm sm:text-base text-secondary-600 cursor-pointer"
+          >
+            I agree to be contacted by Zelexsoft regarding my inquiry. We
+            respect your privacy and will never share your information with
+            third parties. *
           </label>
         </div>
         {errors.consent && (
-          <p id="consent-error" className="text-sm text-red-600 ml-7" role="alert">
+          <p
+            id="consent-error"
+            className="text-sm text-red-600 ml-7"
+            role="alert"
+          >
             {errors.consent.message}
           </p>
         )}
@@ -346,9 +421,24 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         >
           {isSubmitting ? (
             <div className="flex items-center justify-center">
-              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              <svg
+                className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
               </svg>
               Sending Message...
             </div>
@@ -363,8 +453,18 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             <p className="text-sm text-secondary-500">
               {isValid ? (
                 <span className="text-green-600 flex items-center justify-center">
-                  <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg
+                    className="w-4 h-4 mr-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
                   </svg>
                   Form is ready to submit
                 </span>
@@ -379,12 +479,25 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
       {/* Quick Response Info */}
       <div className="mt-6 p-4 bg-primary-50 rounded-lg">
         <div className="flex items-start">
-          <svg className="w-5 h-5 text-primary-600 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            className="w-5 h-5 text-primary-600 mt-0.5 mr-3 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <div className="text-sm text-primary-700">
             <p className="font-medium mb-1">Quick Response Guaranteed</p>
-            <p>We typically respond to all inquiries within 24 hours during business days.</p>
+            <p>
+              We typically respond to all inquiries within 24 hours during
+              business days.
+            </p>
           </div>
         </div>
       </div>

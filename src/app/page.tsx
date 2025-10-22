@@ -10,11 +10,11 @@ export default async function Home() {
 
   // Generate structured data
   const structuredData = [];
-  
+
   if (companyInfo) {
     structuredData.push(generateOrganizationSchema(companyInfo));
   }
-  
+
   structuredData.push(generateWebsiteSchema());
 
   return (

@@ -13,14 +13,14 @@ import {
 export const getHomepageProps: GetStaticProps = async () => {
   try {
     const data = await getHomepageData();
-    
+
     return {
       props: data,
       revalidate: 300, // Revalidate every 5 minutes
     };
   } catch (error) {
     console.error('Error fetching homepage data:', error);
-    
+
     return {
       props: {
         services: [],
@@ -36,14 +36,14 @@ export const getHomepageProps: GetStaticProps = async () => {
 export const getServicesProps: GetStaticProps = async () => {
   try {
     const data = await getServicesPageData();
-    
+
     return {
       props: data,
       revalidate: 600, // Revalidate every 10 minutes
     };
   } catch (error) {
     console.error('Error fetching services data:', error);
-    
+
     return {
       props: {
         services: [],
@@ -57,14 +57,14 @@ export const getServicesProps: GetStaticProps = async () => {
 export const getPortfolioProps: GetStaticProps = async () => {
   try {
     const data = await getPortfolioPageData();
-    
+
     return {
       props: data,
       revalidate: 600, // Revalidate every 10 minutes
     };
   } catch (error) {
     console.error('Error fetching portfolio data:', error);
-    
+
     return {
       props: {
         projects: [],
@@ -79,14 +79,14 @@ export const getPortfolioProps: GetStaticProps = async () => {
 export const getAboutProps: GetStaticProps = async () => {
   try {
     const data = await getAboutPageData();
-    
+
     return {
       props: data,
       revalidate: 3600, // Revalidate every hour (team info changes less frequently)
     };
   } catch (error) {
     console.error('Error fetching about data:', error);
-    
+
     return {
       props: {
         teamMembers: [],
@@ -98,7 +98,9 @@ export const getAboutProps: GetStaticProps = async () => {
 };
 
 // Dynamic service page data fetching
-export const getServiceProps: GetStaticProps<any, { slug: string }> = async ({ params }) => {
+export const getServiceProps: GetStaticProps<any, { slug: string }> = async ({
+  params,
+}) => {
   if (!params?.slug) {
     return {
       notFound: true,
@@ -107,13 +109,13 @@ export const getServiceProps: GetStaticProps<any, { slug: string }> = async ({ p
 
   try {
     const service = await getService(params.slug);
-    
+
     if (!service) {
       return {
         notFound: true,
       };
     }
-    
+
     return {
       props: {
         service,
@@ -122,7 +124,7 @@ export const getServiceProps: GetStaticProps<any, { slug: string }> = async ({ p
     };
   } catch (error) {
     console.error(`Error fetching service ${params.slug}:`, error);
-    
+
     return {
       notFound: true,
     };
@@ -130,7 +132,9 @@ export const getServiceProps: GetStaticProps<any, { slug: string }> = async ({ p
 };
 
 // Dynamic project page data fetching
-export const getProjectProps: GetStaticProps<any, { slug: string }> = async ({ params }) => {
+export const getProjectProps: GetStaticProps<any, { slug: string }> = async ({
+  params,
+}) => {
   if (!params?.slug) {
     return {
       notFound: true,
@@ -139,13 +143,13 @@ export const getProjectProps: GetStaticProps<any, { slug: string }> = async ({ p
 
   try {
     const project = await getProject(params.slug);
-    
+
     if (!project) {
       return {
         notFound: true,
       };
     }
-    
+
     return {
       props: {
         project,
@@ -154,7 +158,7 @@ export const getProjectProps: GetStaticProps<any, { slug: string }> = async ({ p
     };
   } catch (error) {
     console.error(`Error fetching project ${params.slug}:`, error);
-    
+
     return {
       notFound: true,
     };
@@ -165,7 +169,7 @@ export const getProjectProps: GetStaticProps<any, { slug: string }> = async ({ p
 export const getContactServerSideProps: GetServerSideProps = async () => {
   try {
     const companyInfo = await getAboutPageData();
-    
+
     return {
       props: {
         companyInfo: companyInfo.companyInfo,
@@ -173,7 +177,7 @@ export const getContactServerSideProps: GetServerSideProps = async () => {
     };
   } catch (error) {
     console.error('Error fetching contact page data:', error);
-    
+
     return {
       props: {
         companyInfo: null,
@@ -195,13 +199,13 @@ export async function fetchClientData<T>(
       },
       ...options,
     });
-    
+
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
-    
+
     const data = await response.json();
-    
+
     return {
       data,
       error: null,
@@ -225,26 +229,24 @@ export function useClientData<T>(endpoint: string) {
     loading: true,
     error: null,
   });
-  
+
   useEffect(() => {
     let mounted = true;
-    
-    fetchClientData<T>(endpoint)
-      .then(({ data, error }) => {
-        if (mounted) {
-          setState({
-            data,
-            loading: false,
-            error,
-          });
-        }
-      });
-    
+
+    fetchClientData<T>(endpoint).then(({ data, error }) => {
+      if (mounted) {
+        setState({
+          data,
+          loading: false,
+          error,
+        });
+      }
+    });
+
     return () => {
       mounted = false;
     };
   }, [endpoint]);
-  
+
   return state;
 }
-

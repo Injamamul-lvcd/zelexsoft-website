@@ -16,25 +16,24 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  
+
   // Performance optimizations
   experimental: {
     optimizePackageImports: ['@heroicons/react', 'lucide-react'],
-    optimizeCss: true,
     scrollRestoration: true,
   },
-  
+
   // Compression and caching
   compress: true,
   poweredByHeader: false,
-  
+
   // Bundle analyzer (only in development)
   ...(process.env.ANALYZE === 'true' && {
     experimental: {
       ...nextConfig.experimental,
     },
   }),
-  
+
   // Headers for performance and security
   async headers() {
     return [
@@ -84,11 +83,12 @@ const nextConfig = {
       },
     ];
   },
-  
+
   env: {
     STRAPI_API_URL: process.env.STRAPI_API_URL,
     STRAPI_API_TOKEN: process.env.STRAPI_API_TOKEN,
+    NEXT_PUBLIC_STRAPI_API_URL: process.env.NEXT_PUBLIC_STRAPI_API_URL,
   },
-}
+};
 
-export default withBundleAnalyzer(nextConfig)
+export default withBundleAnalyzer(nextConfig);

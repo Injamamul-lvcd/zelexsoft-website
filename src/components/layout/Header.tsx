@@ -31,17 +31,27 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-white shadow-sm border-b border-secondary-200 sticky top-0 z-50" onKeyDown={handleKeyDown}>
-      <nav className="container-custom" aria-label="Main navigation" role="navigation">
+    <header
+      className="bg-white shadow-sm border-b border-secondary-200 sticky top-0 z-50"
+      onKeyDown={handleKeyDown}
+    >
+      <nav
+        className="container-custom"
+        aria-label="Main navigation"
+        role="navigation"
+      >
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="flex items-center space-x-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-md p-1"
               aria-label="Zelexsoft - Go to homepage"
             >
-              <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center" aria-hidden="true">
+              <div
+                className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"
+                aria-hidden="true"
+              >
                 <span className="text-white font-bold text-lg">Z</span>
               </div>
               <span className="text-xl font-bold text-secondary-900">
@@ -51,8 +61,12 @@ export default function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main menu">
-            {navigation.map((item) => (
+          <nav
+            className="hidden md:flex items-center space-x-8"
+            role="navigation"
+            aria-label="Main menu"
+          >
+            {navigation.map(item => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -70,8 +84,8 @@ export default function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center">
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className="btn-primary focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
               aria-label="Get started with Zelexsoft services"
             >
@@ -86,10 +100,16 @@ export default function Header() {
               className="touch-target text-secondary-600 hover:text-secondary-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-md"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={
+                mobileMenuOpen
+                  ? 'Close navigation menu'
+                  : 'Open navigation menu'
+              }
               aria-controls="mobile-menu"
             >
-              <span className="sr-only">{mobileMenuOpen ? "Close" : "Open"} main menu</span>
+              <span className="sr-only">
+                {mobileMenuOpen ? 'Close' : 'Open'} main menu
+              </span>
               {mobileMenuOpen ? (
                 <svg
                   className="h-6 w-6"
@@ -130,7 +150,7 @@ export default function Header() {
           <div className="md:hidden" id="mobile-menu">
             <div className="px-2 pt-2 pb-4 space-y-1 bg-white border-t border-secondary-200 shadow-lg">
               <nav role="navigation" aria-label="Mobile navigation">
-                {navigation.map((item) => (
+                {navigation.map(item => (
                   <Link
                     key={item.name}
                     href={item.href}
@@ -155,8 +175,19 @@ export default function Header() {
                     aria-label="Get started with Zelexsoft services"
                   >
                     Get Started
-                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    <svg
+                      className="w-4 h-4 ml-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 7l5 5m0 0l-5 5m5-5H6"
+                      />
                     </svg>
                   </Link>
                 </div>

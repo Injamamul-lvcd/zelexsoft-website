@@ -3,10 +3,10 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    
+
     // Validate the incoming data
     const { name, value, rating, delta, id, url, timestamp } = body;
-    
+
     if (!name || typeof value !== 'number') {
       return NextResponse.json(
         { error: 'Invalid metric data' },
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
 
     // In production, you would send this data to your analytics service
     // Examples: Google Analytics, DataDog, New Relic, custom database, etc.
-    
+
     // For now, we'll just log it (in production, remove console.log)
     console.log('Web Vitals Metric:', {
       name,
@@ -27,7 +27,10 @@ export async function POST(request: NextRequest) {
       url,
       timestamp: new Date(timestamp).toISOString(),
       userAgent: request.headers.get('user-agent'),
-      ip: request.ip || request.headers.get('x-forwarded-for'),
+      ip:
+        request.headers.get('x-forwarded-for') ||
+        request.headers.get('x-real-ip') ||
+        'unknown',
     });
 
     // Example: Send to external analytics service
@@ -37,7 +40,7 @@ export async function POST(request: NextRequest) {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${process.env.ANALYTICS_API_KEY}`,
+            Authorization: `Bearer ${process.env.ANALYTICS_API_KEY}`,
           },
           body: JSON.stringify({
             metric: name,

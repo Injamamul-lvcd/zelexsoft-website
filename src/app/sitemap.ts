@@ -4,7 +4,7 @@ import { baseSEO } from '@/lib/seo';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = baseSEO.siteUrl;
-  
+
   // Static pages
   const staticPages = [
     {
@@ -42,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     // Dynamic service pages
     const services = await getAllServices();
-    const servicePages = services.map((service) => ({
+    const servicePages = services.map(service => ({
       url: `${baseUrl}/services/${service.attributes.slug}`,
       lastModified: new Date(service.attributes.updatedAt),
       changeFrequency: 'monthly' as const,
@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Dynamic project pages
     const projects = await getAllProjects();
-    const projectPages = projects.map((project) => ({
+    const projectPages = projects.map(project => ({
       url: `${baseUrl}/portfolio/${project.attributes.slug}`,
       lastModified: new Date(project.attributes.updatedAt),
       changeFrequency: 'monthly' as const,

@@ -64,7 +64,10 @@ export default function LazySection({
 }
 
 // Specialized lazy components
-export function LazyProjectCard({ children, ...props }: Omit<LazySectionProps, 'fallback'>) {
+export function LazyProjectCard({
+  children,
+  ...props
+}: Omit<LazySectionProps, 'fallback'>) {
   return (
     <LazySection
       {...props}
@@ -84,7 +87,10 @@ export function LazyProjectCard({ children, ...props }: Omit<LazySectionProps, '
   );
 }
 
-export function LazyServiceCard({ children, ...props }: Omit<LazySectionProps, 'fallback'>) {
+export function LazyServiceCard({
+  children,
+  ...props
+}: Omit<LazySectionProps, 'fallback'>) {
   return (
     <LazySection
       {...props}

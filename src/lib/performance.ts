@@ -20,10 +20,13 @@ const THRESHOLDS = {
 };
 
 // Get rating based on metric value and thresholds
-function getRating(name: string, value: number): 'good' | 'needs-improvement' | 'poor' {
+function getRating(
+  name: string,
+  value: number
+): 'good' | 'needs-improvement' | 'poor' {
   const threshold = THRESHOLDS[name as keyof typeof THRESHOLDS];
   if (!threshold) return 'good';
-  
+
   if (value <= threshold.good) return 'good';
   if (value <= threshold.poor) return 'needs-improvement';
   return 'poor';
@@ -36,7 +39,9 @@ export function sendToAnalytics(metric: WebVitalsMetric) {
     (window as any).gtag('event', metric.name, {
       event_category: 'Web Vitals',
       event_label: metric.id,
-      value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
+      value: Math.round(
+        metric.name === 'CLS' ? metric.value * 1000 : metric.value
+      ),
       custom_map: {
         metric_id: 'dimension1',
         metric_value: 'metric1',
@@ -82,7 +87,7 @@ export function reportWebVitals(metric: any) {
     ...metric,
     rating: getRating(metric.name, metric.value),
   };
-  
+
   sendToAnalytics(enhancedMetric);
 }
 
@@ -93,7 +98,7 @@ export function observePerformance() {
   // Observe Long Tasks
   if ('PerformanceObserver' in window) {
     try {
-      const longTaskObserver = new PerformanceObserver((list) => {
+      const longTaskObserver = new PerformanceObserver(list => {
         for (const entry of list.getEntries()) {
           if (entry.duration > 50) {
             console.warn('Long Task detected:', {
@@ -111,7 +116,7 @@ export function observePerformance() {
 
     // Observe Layout Shifts
     try {
-      const clsObserver = new PerformanceObserver((list) => {
+      const clsObserver = new PerformanceObserver(list => {
         for (const entry of list.getEntries()) {
           if (!(entry as any).hadRecentInput) {
             console.log('Layout Shift:', {
@@ -134,8 +139,10 @@ export function trackResourceLoading() {
 
   window.addEventListener('load', () => {
     // Get navigation timing
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
-    
+    const navigation = performance.getEntriesByType(
+      'navigation'
+    )[0] as PerformanceNavigationTiming;
+
     if (navigation) {
       const metrics = {
         dns: navigation.domainLookupEnd - navigation.domainLookupStart,
@@ -143,8 +150,11 @@ export function trackResourceLoading() {
         ssl: navigation.connectEnd - navigation.secureConnectionStart,
         ttfb: navigation.responseStart - navigation.requestStart,
         download: navigation.responseEnd - navigation.responseStart,
-        domParse: navigation.domContentLoadedEventStart - navigation.responseEnd,
-        domReady: navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart,
+        domParse:
+          navigation.domContentLoadedEventStart - navigation.responseEnd,
+        domReady:
+          navigation.domContentLoadedEventEnd -
+          navigation.domContentLoadedEventStart,
         loadComplete: navigation.loadEventEnd - navigation.loadEventStart,
       };
 
@@ -152,15 +162,22 @@ export function trackResourceLoading() {
     }
 
     // Get resource timing
-    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
-    const slowResources = resources.filter(resource => resource.duration > 1000);
-    
+    const resources = performance.getEntriesByType(
+      'resource'
+    ) as PerformanceResourceTiming[];
+    const slowResources = resources.filter(
+      resource => resource.duration > 1000
+    );
+
     if (slowResources.length > 0) {
-      console.warn('Slow Resources:', slowResources.map(r => ({
-        name: r.name,
-        duration: r.duration,
-        size: r.transferSize,
-      })));
+      console.warn(
+        'Slow Resources:',
+        slowResources.map(r => ({
+          name: r.name,
+          duration: r.duration,
+          size: r.transferSize,
+        }))
+      );
     }
   });
 }
@@ -171,8 +188,10 @@ export function optimizeImageLoading() {
 
   // Preload critical images
   const preloadCriticalImages = () => {
-    const criticalImages = document.querySelectorAll('img[data-priority="high"]');
-    criticalImages.forEach((img) => {
+    const criticalImages = document.querySelectorAll(
+      'img[data-priority="high"]'
+    );
+    criticalImages.forEach(img => {
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
@@ -184,8 +203,8 @@ export function optimizeImageLoading() {
   // Lazy load non-critical images
   const lazyLoadImages = () => {
     if ('IntersectionObserver' in window) {
-      const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+      const imageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             const img = entry.target as HTMLImageElement;
             if (img.dataset.src) {
@@ -197,7 +216,7 @@ export function optimizeImageLoading() {
         });
       });
 
-      document.querySelectorAll('img[data-src]').forEach((img) => {
+      document.querySelectorAll('img[data-src]').forEach(img => {
         imageObserver.observe(img);
       });
     }
@@ -211,13 +230,18 @@ export function optimizeImageLoading() {
 
 // Bundle size monitoring
 export function monitorBundleSize() {
-  if (typeof window === 'undefined' || process.env.NODE_ENV !== 'development') return;
+  if (typeof window === 'undefined' || process.env.NODE_ENV !== 'development')
+    return;
 
-  const scripts = Array.from(document.querySelectorAll('script[src]')) as HTMLScriptElement[];
-  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]')) as HTMLLinkElement[];
+  const scripts = Array.from(
+    document.querySelectorAll('script[src]')
+  ) as HTMLScriptElement[];
+  const styles = Array.from(
+    document.querySelectorAll('link[rel="stylesheet"]')
+  ) as HTMLLinkElement[];
 
   Promise.all([
-    ...scripts.map(async (script) => {
+    ...scripts.map(async script => {
       try {
         const response = await fetch(script.src);
         return {
@@ -229,7 +253,7 @@ export function monitorBundleSize() {
         return null;
       }
     }),
-    ...styles.map(async (style) => {
+    ...styles.map(async style => {
       try {
         const response = await fetch(style.href);
         return {
@@ -241,7 +265,7 @@ export function monitorBundleSize() {
         return null;
       }
     }),
-  ]).then((results) => {
+  ]).then(results => {
     const validResults = results.filter(Boolean);
     console.log('Bundle Analysis:', validResults);
   });
@@ -252,8 +276,12 @@ export function checkPerformanceBudget() {
   if (typeof window === 'undefined') return;
 
   window.addEventListener('load', () => {
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
-    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    const navigation = performance.getEntriesByType(
+      'navigation'
+    )[0] as PerformanceNavigationTiming;
+    const resources = performance.getEntriesByType(
+      'resource'
+    ) as PerformanceResourceTiming[];
 
     const budget = {
       totalSize: 2000000, // 2MB
@@ -281,8 +309,11 @@ export function checkPerformanceBudget() {
       metric: key,
       budget: budgetValue,
       actual: actual[key as keyof typeof actual],
-      status: actual[key as keyof typeof actual] <= budgetValue ? 'pass' : 'fail',
-      percentage: Math.round((actual[key as keyof typeof actual] / budgetValue) * 100),
+      status:
+        actual[key as keyof typeof actual] <= budgetValue ? 'pass' : 'fail',
+      percentage: Math.round(
+        (actual[key as keyof typeof actual] / budgetValue) * 100
+      ),
     }));
 
     console.log('Performance Budget:', budgetStatus);

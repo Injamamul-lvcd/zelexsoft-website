@@ -4,7 +4,7 @@ interface StructuredDataProps {
 
 export default function StructuredData({ data }: StructuredDataProps) {
   const jsonLd = Array.isArray(data) ? data : [data];
-  
+
   return (
     <script
       type="application/ld+json"

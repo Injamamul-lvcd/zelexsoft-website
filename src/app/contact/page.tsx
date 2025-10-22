@@ -6,10 +6,12 @@ import { CompanyInfo } from '@/types/strapi';
 
 export const metadata: Metadata = {
   title: 'Contact Us - Zelexsoft',
-  description: 'Get in touch with Zelexsoft for your software development needs. We respond within 24 hours.',
+  description:
+    'Get in touch with Zelexsoft for your software development needs. We respond within 24 hours.',
   openGraph: {
     title: 'Contact Us - Zelexsoft',
-    description: 'Get in touch with Zelexsoft for your software development needs. We respond within 24 hours.',
+    description:
+      'Get in touch with Zelexsoft for your software development needs. We respond within 24 hours.',
   },
 };
 
@@ -32,8 +34,9 @@ export default async function ContactPage() {
               Get in Touch
             </h1>
             <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
-              Ready to start your next software project? We&apos;d love to hear from you. 
-              Let&apos;s discuss how we can help bring your ideas to life.
+              Ready to start your next software project? We&apos;d love to hear
+              from you. Let&apos;s discuss how we can help bring your ideas to
+              life.
             </p>
           </div>
         </div>
@@ -57,7 +60,7 @@ export default async function ContactPage() {
               Prefer to Schedule a Call?
             </h2>
             <p className="text-xl text-secondary-300 mb-8 max-w-2xl mx-auto">
-              Sometimes it&apos;s easier to discuss your project over a call. 
+              Sometimes it&apos;s easier to discuss your project over a call.
               We&apos;re happy to schedule a consultation at your convenience.
             </p>
             <button className="btn-primary px-8 py-3 text-lg">

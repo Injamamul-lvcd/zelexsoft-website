@@ -15,7 +15,7 @@ export function generatePlaceholderSVG(
       </text>
     </svg>
   `;
-  
+
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
@@ -29,7 +29,7 @@ export function generateBlurDataURL(
       <rect width="100%" height="100%" fill="${color}"/>
     </svg>
   `;
-  
+
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
@@ -49,7 +49,7 @@ export function generateGradientPlaceholder(
       <rect width="100%" height="100%" fill="url(#grad)"/>
     </svg>
   `;
-  
+
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 

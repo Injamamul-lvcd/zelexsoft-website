@@ -16,29 +16,33 @@ A modern, professional company website built with Next.js 14, TypeScript, and Ta
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 - Strapi CMS backend running (see zelexsoft-cms repository)
 
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd zelexsoft-website
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Set up environment variables:
+
 ```bash
 cp .env.example .env.local
 ```
 
 Edit `.env.local` with your Strapi API configuration:
+
 ```
 STRAPI_API_URL=http://localhost:1337
 STRAPI_API_TOKEN=your-strapi-api-token-here
@@ -46,6 +50,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 4. Run the development server:
+
 ```bash
 npm run dev
 ```
@@ -78,11 +83,11 @@ src/
 
 ## Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `STRAPI_API_URL` | Strapi backend URL | `http://localhost:1337` |
-| `STRAPI_API_TOKEN` | Strapi API token for authentication | - |
-| `NEXT_PUBLIC_SITE_URL` | Public site URL | `http://localhost:3000` |
+| Variable               | Description                         | Default                 |
+| ---------------------- | ----------------------------------- | ----------------------- |
+| `STRAPI_API_URL`       | Strapi backend URL                  | `http://localhost:1337` |
+| `STRAPI_API_TOKEN`     | Strapi API token for authentication | -                       |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL                     | `http://localhost:3000` |
 
 ## Deployment
 

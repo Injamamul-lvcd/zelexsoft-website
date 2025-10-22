@@ -3,18 +3,13 @@ import { baseSEO } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = baseSEO.siteUrl;
-  
+
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/_next/',
-          '/private/',
-        ],
+        disallow: ['/api/', '/admin/', '/_next/', '/private/'],
       },
       {
         userAgent: 'GPTBot',

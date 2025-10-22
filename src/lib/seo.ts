@@ -6,8 +6,10 @@ export const baseSEO = {
   siteName: 'Zelexsoft',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://zelexsoft.com',
   defaultTitle: 'Zelexsoft - Professional Software Development Services',
-  defaultDescription: 'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
-  defaultKeywords: 'software development, web development, mobile apps, custom software, enterprise solutions, TypeScript, React, Node.js',
+  defaultDescription:
+    'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
+  defaultKeywords:
+    'software development, web development, mobile apps, custom software, enterprise solutions, TypeScript, React, Node.js',
   twitterHandle: '@zelexsoft',
   locale: 'en_US',
 };
@@ -28,10 +30,14 @@ export function generatePageMetadata({
   image?: string;
   noIndex?: boolean;
 }): Metadata {
-  const fullTitle = title ? `${title} | ${baseSEO.siteName}` : baseSEO.defaultTitle;
+  const fullTitle = title
+    ? `${title} | ${baseSEO.siteName}`
+    : baseSEO.defaultTitle;
   const fullDescription = description || baseSEO.defaultDescription;
   const fullUrl = `${baseSEO.siteUrl}${path}`;
-  const allKeywords = keywords ? [...keywords, ...baseSEO.defaultKeywords.split(', ')] : baseSEO.defaultKeywords.split(', ');
+  const allKeywords = keywords
+    ? [...keywords, ...baseSEO.defaultKeywords.split(', ')]
+    : baseSEO.defaultKeywords.split(', ');
 
   return {
     title: fullTitle,
@@ -50,14 +56,16 @@ export function generatePageMetadata({
       siteName: baseSEO.siteName,
       title: fullTitle,
       description: fullDescription,
-      images: image ? [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        }
-      ] : undefined,
+      images: image
+        ? [
+            {
+              url: image,
+              width: 1200,
+              height: 630,
+              alt: fullTitle,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -67,20 +75,22 @@ export function generatePageMetadata({
       description: fullDescription,
       images: image ? [image] : undefined,
     },
-    robots: noIndex ? {
-      index: false,
-      follow: false,
-    } : {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: false,
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        },
   };
 }
 
@@ -88,12 +98,17 @@ export function generatePageMetadata({
 export function generateServiceMetadata(service: Service): Metadata {
   const title = `${service.title} Services`;
   const description = service.description;
-  const keywords = service.technologies?.data?.map(tech => tech.attributes.name) || [];
-  
+  const keywords =
+    service.technologies?.data?.map(tech => tech.attributes.name) || [];
+
   return generatePageMetadata({
     title,
     description,
-    keywords: [...keywords, 'software development', service.title.toLowerCase()],
+    keywords: [
+      ...keywords,
+      'software development',
+      service.title.toLowerCase(),
+    ],
     path: `/services/${service.slug}`,
   });
 }
@@ -102,31 +117,34 @@ export function generateServiceMetadata(service: Service): Metadata {
 export function generateProjectMetadata(project: Project): Metadata {
   const title = project.title;
   const description = project.description;
-  const keywords = project.technologies?.data?.map(tech => tech.attributes.name) || [];
+  const keywords =
+    project.technologies?.data?.map(tech => tech.attributes.name) || [];
   const image = project.image?.data?.attributes?.url;
-  
+
   return generatePageMetadata({
     title,
     description,
     keywords: [...keywords, 'portfolio', 'case study'],
     path: `/portfolio/${project.slug}`,
-    image: image ? `${process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'}${image}` : undefined,
+    image: image
+      ? `${process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'}${image}`
+      : undefined,
   });
 }
 
 // Generate structured data (JSON-LD)
 export function generateOrganizationSchema(companyInfo: CompanyInfo) {
   const baseUrl = baseSEO.siteUrl;
-  
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: companyInfo.companyName,
     description: companyInfo.description,
     url: baseUrl,
-    logo: companyInfo.logo?.data?.attributes?.url ? 
-      `${process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'}${companyInfo.logo.data.attributes.url}` : 
-      undefined,
+    logo: companyInfo.logo?.data?.attributes?.url
+      ? `${process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'}${companyInfo.logo.data.attributes.url}`
+      : undefined,
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: companyInfo.phone,
@@ -134,10 +152,12 @@ export function generateOrganizationSchema(companyInfo: CompanyInfo) {
       contactType: 'customer service',
       availableLanguage: 'English',
     },
-    address: companyInfo.address ? {
-      '@type': 'PostalAddress',
-      addressLocality: companyInfo.address,
-    } : undefined,
+    address: companyInfo.address
+      ? {
+          '@type': 'PostalAddress',
+          addressLocality: companyInfo.address,
+        }
+      : undefined,
     sameAs: companyInfo.socialLinks?.map(link => link.url) || [],
     foundingDate: '2020', // Update with actual founding date
     numberOfEmployees: '2-10', // Update with actual range
@@ -188,7 +208,9 @@ export function generateWebsiteSchema() {
   };
 }
 
-export function generateBreadcrumbSchema(items: Array<{ name: string; url: string }>) {
+export function generateBreadcrumbSchema(
+  items: Array<{ name: string; url: string }>
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

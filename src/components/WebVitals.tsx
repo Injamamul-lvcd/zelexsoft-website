@@ -9,15 +9,17 @@ export default function WebVitals() {
     initPerformanceMonitoring();
 
     // Import and setup web-vitals
-    import('web-vitals').then(({ onCLS, onFCP, onLCP, onTTFB, onINP }) => {
-      onCLS(reportWebVitals);
-      onFCP(reportWebVitals);
-      onLCP(reportWebVitals);
-      onTTFB(reportWebVitals);
-      onINP(reportWebVitals);
-    }).catch((error) => {
-      console.warn('Failed to load web-vitals:', error);
-    });
+    import('web-vitals')
+      .then(({ onCLS, onFCP, onLCP, onTTFB, onINP }) => {
+        onCLS(reportWebVitals);
+        onFCP(reportWebVitals);
+        onLCP(reportWebVitals);
+        onTTFB(reportWebVitals);
+        onINP(reportWebVitals);
+      })
+      .catch(error => {
+        console.warn('Failed to load web-vitals:', error);
+      });
   }, []);
 
   return null;

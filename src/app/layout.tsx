@@ -8,8 +8,10 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Zelexsoft - Professional Software Development Services',
-  description: 'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
-  keywords: 'software development, web development, mobile apps, custom software, enterprise solutions',
+  description:
+    'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
+  keywords:
+    'software development, web development, mobile apps, custom software, enterprise solutions',
   authors: [{ name: 'Zelexsoft' }],
   creator: 'Zelexsoft',
   publisher: 'Zelexsoft',
@@ -19,12 +21,14 @@ export const metadata: Metadata = {
     url: 'https://zelexsoft.com',
     siteName: 'Zelexsoft',
     title: 'Zelexsoft - Professional Software Development Services',
-    description: 'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
+    description:
+      'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Zelexsoft - Professional Software Development Services',
-    description: 'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
+    description:
+      'Expert software development services for modern businesses. Custom web applications, mobile apps, and enterprise solutions.',
   },
   robots: {
     index: true,
@@ -48,9 +52,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <WebVitals />
-        <Layout>
-          {children}
-        </Layout>
+        <Layout>{children}</Layout>
       </body>
     </html>
   );

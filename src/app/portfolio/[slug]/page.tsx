@@ -9,16 +9,16 @@ import StructuredData from '@/components/StructuredData';
 import { generateProjectMetadata, generateBreadcrumbSchema } from '@/lib/seo';
 
 interface ProjectDetailPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 // Generate static params for all projects
 export async function generateStaticParams() {
   try {
     const projects = await getProjects();
-    return Array.isArray(projects) 
+    return Array.isArray(projects)
       ? projects.map((project: any) => ({
           slug: project.slug,
         }))
@@ -30,10 +30,13 @@ export async function generateStaticParams() {
 }
 
 // Generate metadata for each project
-export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProjectDetailPageProps): Promise<Metadata> {
   try {
-    const project = await getProject(params.slug);
-    
+    const resolvedParams = await params;
+    const project = await getProject(resolvedParams.slug);
+
     if (!project) {
       return {
         title: 'Project Not Found - Zelexsoft',
@@ -48,27 +51,35 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
   }
 }
 
-export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+export default async function ProjectDetailPage({
+  params,
+}: ProjectDetailPageProps) {
   let project: Project | null = null;
-  
+
   try {
-    project = await getProject(params.slug);
+    const resolvedParams = await params;
+    project = await getProject(resolvedParams.slug);
   } catch (error) {
-    console.error(`Error fetching project ${params.slug}:`, error);
+    const resolvedParams = await params;
+    console.error(`Error fetching project ${resolvedParams.slug}:`, error);
   }
 
   if (!project) {
     notFound();
   }
 
-  const images = project.gallery?.data || (project.image?.data ? [project.image.data] : []);
+  const images =
+    project.gallery?.data || (project.image?.data ? [project.image.data] : []);
 
   // Generate structured data
   const structuredData = [
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://zelexsoft.com' },
       { name: 'Portfolio', url: 'https://zelexsoft.com/portfolio' },
-      { name: project.title, url: `https://zelexsoft.com/portfolio/${project.slug}` },
+      {
+        name: project.title,
+        url: `https://zelexsoft.com/portfolio/${project.slug}`,
+      },
     ]),
   ];
 
@@ -82,16 +93,41 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             <Link href="/" className="hover:text-primary-600 transition-colors">
               Home
             </Link>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
             </svg>
-            <Link href="/portfolio" className="hover:text-primary-600 transition-colors">
+            <Link
+              href="/portfolio"
+              className="hover:text-primary-600 transition-colors"
+            >
               Portfolio
             </Link>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
             </svg>
-            <span className="text-secondary-900 font-medium">{project.title}</span>
+            <span className="text-secondary-900 font-medium">
+              {project.title}
+            </span>
           </nav>
         </div>
       </div>
@@ -124,8 +160,18 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   className="btn-primary px-8 py-3 text-lg"
                 >
                   View Live Project
-                  <svg className="w-5 h-5 ml-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  <svg
+                    className="w-5 h-5 ml-2 inline-block"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
                   </svg>
                 </a>
               )}
@@ -145,7 +191,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src={getStrapiMediaUrl(images[0].attributes.url)}
-                  alt={images[0].attributes.alternativeText || `${project.title} screenshot`}
+                  alt={
+                    images[0].attributes.alternativeText ||
+                    `${project.title} screenshot`
+                  }
                   fill
                   className="object-cover"
                 />
@@ -161,7 +210,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   >
                     <Image
                       src={getStrapiMediaUrl(image.attributes.url)}
-                      alt={image.attributes.alternativeText || `${project.title} screenshot ${index + 1}`}
+                      alt={
+                        image.attributes.alternativeText ||
+                        `${project.title} screenshot ${index + 1}`
+                      }
                       fill
                       className="object-cover"
                     />
@@ -196,11 +248,24 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {project.outcomes.map((outcome, index) => (
-                      <div key={index} className="flex items-start p-4 bg-green-50 rounded-lg">
-                        <svg className="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      <div
+                        key={index}
+                        className="flex items-start p-4 bg-green-50 rounded-lg"
+                      >
+                        <svg
+                          className="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clipRule="evenodd"
+                          />
                         </svg>
-                        <span className="text-secondary-700 font-medium">{outcome}</span>
+                        <span className="text-secondary-700 font-medium">
+                          {outcome}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -211,30 +276,41 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             {/* Sidebar */}
             <div className="lg:col-span-1">
               {/* Technologies */}
-              {project.technologies?.data && project.technologies.data.length > 0 && (
-                <div className="bg-gray-50 rounded-xl p-6 mb-8">
-                  <h3 className="text-xl font-bold text-secondary-900 mb-4">
-                    Technologies Used
-                  </h3>
-                  <div className="space-y-3">
-                    {project.technologies.data.map((tech) => (
-                      <div
-                        key={tech.id}
-                        className="flex items-center p-3 bg-white rounded-lg shadow-sm"
-                      >
-                        <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center mr-3">
-                          <svg className="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                          </svg>
+              {project.technologies?.data &&
+                project.technologies.data.length > 0 && (
+                  <div className="bg-gray-50 rounded-xl p-6 mb-8">
+                    <h3 className="text-xl font-bold text-secondary-900 mb-4">
+                      Technologies Used
+                    </h3>
+                    <div className="space-y-3">
+                      {project.technologies.data.map(tech => (
+                        <div
+                          key={tech.id}
+                          className="flex items-center p-3 bg-white rounded-lg shadow-sm"
+                        >
+                          <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center mr-3">
+                            <svg
+                              className="w-4 h-4 text-primary-600"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                              />
+                            </svg>
+                          </div>
+                          <span className="font-medium text-secondary-900">
+                            {tech.attributes.name}
+                          </span>
                         </div>
-                        <span className="font-medium text-secondary-900">
-                          {tech.attributes.name}
-                        </span>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
               {/* Project Info */}
               <div className="bg-primary-50 rounded-xl p-6">
@@ -244,7 +320,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 <div className="space-y-4">
                   {project.category?.data && (
                     <div>
-                      <span className="text-sm font-medium text-secondary-600">Category</span>
+                      <span className="text-sm font-medium text-secondary-600">
+                        Category
+                      </span>
                       <p className="text-secondary-900 font-semibold">
                         {project.category.data.attributes.name}
                       </p>
@@ -252,7 +330,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   )}
                   {project.createdAt && (
                     <div>
-                      <span className="text-sm font-medium text-secondary-600">Completed</span>
+                      <span className="text-sm font-medium text-secondary-600">
+                        Completed
+                      </span>
                       <p className="text-secondary-900 font-semibold">
                         {new Date(project.createdAt).getFullYear()}
                       </p>
@@ -273,13 +353,17 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               Interested in a Similar Project?
             </h2>
             <p className="text-xl text-secondary-300 mb-8">
-              Let&apos;s discuss how we can create something amazing for your business too.
+              Let&apos;s discuss how we can create something amazing for your
+              business too.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact" className="btn-primary px-8 py-3 text-lg">
                 Start Your Project
               </Link>
-              <Link href="/portfolio" className="btn-outline-white px-8 py-3 text-lg">
+              <Link
+                href="/portfolio"
+                className="btn-outline-white px-8 py-3 text-lg"
+              >
                 View More Projects
               </Link>
             </div>
