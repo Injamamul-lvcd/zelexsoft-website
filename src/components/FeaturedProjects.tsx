@@ -21,20 +21,21 @@ export default function FeaturedProjects({ projects, showAll = false }: Featured
   // Fallback projects if Strapi data is not available
   const fallbackProjects: Project[] = [
     {
+      id: 1,
       title: 'E-Commerce Platform',
       description: 'A modern e-commerce platform built with Next.js and Stripe integration for seamless online shopping experience.',
       longDescription: 'A comprehensive e-commerce solution featuring product catalog, shopping cart, secure payment processing, order management, and admin dashboard. Built with modern technologies for optimal performance and user experience.',
-      image: { data: null as any },
+      image: { data: null },
       gallery: { data: [] },
       technologies: { 
         data: [
-          { id: 1, attributes: { name: 'Next.js', slug: 'nextjs', color: '#000000' } },
-          { id: 2, attributes: { name: 'TypeScript', slug: 'typescript', color: '#3178C6' } },
-          { id: 3, attributes: { name: 'Stripe', slug: 'stripe', color: '#635BFF' } },
-          { id: 4, attributes: { name: 'PostgreSQL', slug: 'postgresql', color: '#336791' } }
+          { id: 1, attributes: { name: 'Next.js', slug: 'nextjs', color: '#000000', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 2, attributes: { name: 'TypeScript', slug: 'typescript', color: '#3178C6', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 3, attributes: { name: 'Stripe', slug: 'stripe', color: '#635BFF', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 4, attributes: { name: 'PostgreSQL', slug: 'postgresql', color: '#336791', createdAt: '2024-01-01', updatedAt: '2024-01-01' } }
         ]
       },
-      category: { data: { id: 1, attributes: { name: 'Web Application', slug: 'web-app' } } },
+      category: { data: { id: 1, attributes: { name: 'Web Application', slug: 'web-app', createdAt: '2024-01-01', updatedAt: '2024-01-01' } } },
       outcomes: [
         'Increased online sales by 150%',
         'Reduced cart abandonment by 30%',
@@ -43,22 +44,24 @@ export default function FeaturedProjects({ projects, showAll = false }: Featured
       projectUrl: 'https://example.com',
       slug: 'ecommerce-platform',
       featured: true,
+      createdAt: '2024-01-01',
     },
     {
+      id: 2,
       title: 'Mobile Banking App',
       description: 'Secure mobile banking application with biometric authentication and real-time transaction monitoring.',
       longDescription: 'A comprehensive mobile banking solution with advanced security features, real-time notifications, budget tracking, and seamless money transfers. Designed with user experience and security as top priorities.',
-      image: { data: null as any },
+      image: { data: null },
       gallery: { data: [] },
       technologies: { 
         data: [
-          { id: 5, attributes: { name: 'React Native', slug: 'react-native', color: '#61DAFB' } },
-          { id: 6, attributes: { name: 'Node.js', slug: 'nodejs', color: '#339933' } },
-          { id: 7, attributes: { name: 'MongoDB', slug: 'mongodb', color: '#47A248' } },
-          { id: 8, attributes: { name: 'AWS', slug: 'aws', color: '#FF9900' } }
+          { id: 5, attributes: { name: 'React Native', slug: 'react-native', color: '#61DAFB', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 6, attributes: { name: 'Node.js', slug: 'nodejs', color: '#339933', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 7, attributes: { name: 'MongoDB', slug: 'mongodb', color: '#47A248', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 8, attributes: { name: 'AWS', slug: 'aws', color: '#FF9900', createdAt: '2024-01-01', updatedAt: '2024-01-01' } }
         ]
       },
-      category: { data: { id: 2, attributes: { name: 'Mobile App', slug: 'mobile-app' } } },
+      category: { data: { id: 2, attributes: { name: 'Mobile App', slug: 'mobile-app', createdAt: '2024-01-01', updatedAt: '2024-01-01' } } },
       outcomes: [
         'Processed $10M+ in transactions',
         '99.9% uptime achieved',
@@ -66,22 +69,24 @@ export default function FeaturedProjects({ projects, showAll = false }: Featured
       ],
       slug: 'mobile-banking-app',
       featured: true,
+      createdAt: '2024-01-02',
     },
     {
+      id: 3,
       title: 'Enterprise CRM System',
       description: 'Custom CRM system for managing customer relationships, sales pipeline, and business analytics.',
       longDescription: 'A powerful enterprise CRM solution with advanced analytics, automated workflows, customer segmentation, and comprehensive reporting. Designed to scale with growing businesses.',
-      image: { data: null as any },
+      image: { data: null },
       gallery: { data: [] },
       technologies: { 
         data: [
-          { id: 9, attributes: { name: 'React', slug: 'react', color: '#61DAFB' } },
-          { id: 10, attributes: { name: 'Python', slug: 'python', color: '#3776AB' } },
-          { id: 11, attributes: { name: 'Django', slug: 'django', color: '#092E20' } },
-          { id: 12, attributes: { name: 'Redis', slug: 'redis', color: '#DC382D' } }
+          { id: 9, attributes: { name: 'React', slug: 'react', color: '#61DAFB', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 10, attributes: { name: 'Python', slug: 'python', color: '#3776AB', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 11, attributes: { name: 'Django', slug: 'django', color: '#092E20', createdAt: '2024-01-01', updatedAt: '2024-01-01' } },
+          { id: 12, attributes: { name: 'Redis', slug: 'redis', color: '#DC382D', createdAt: '2024-01-01', updatedAt: '2024-01-01' } }
         ]
       },
-      category: { data: { id: 3, attributes: { name: 'Enterprise Software', slug: 'enterprise' } } },
+      category: { data: { id: 3, attributes: { name: 'Enterprise Software', slug: 'enterprise', createdAt: '2024-01-01', updatedAt: '2024-01-01' } } },
       outcomes: [
         'Improved sales efficiency by 40%',
         'Reduced customer response time by 60%',
@@ -89,6 +94,7 @@ export default function FeaturedProjects({ projects, showAll = false }: Featured
       ],
       slug: 'enterprise-crm-system',
       featured: false,
+      createdAt: '2024-01-03',
     },
   ];
 

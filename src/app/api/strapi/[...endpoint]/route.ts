@@ -26,7 +26,7 @@ export async function GET(
     });
     
     const response = await fetchFromStrapi(endpoint, queryParams);
-    const transformed = transformStrapiContent(response);
+    const transformed = transformStrapiContent(response as any);
     const withMediaUrls = transformMediaUrls(transformed);
     
     return NextResponse.json(withMediaUrls);

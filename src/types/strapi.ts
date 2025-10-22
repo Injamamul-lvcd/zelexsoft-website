@@ -61,6 +61,7 @@ export interface MediaFormat {
 
 // Content Types
 export interface Service {
+  id: number;
   title: string;
   description: string;
   longDescription: string;
@@ -71,10 +72,11 @@ export interface Service {
 }
 
 export interface Project {
+  id: number;
   title: string;
   description: string;
   longDescription: string;
-  image: { data: StrapiMedia };
+  image: { data: StrapiMedia | null };
   gallery: { data: StrapiMedia[] };
   technologies: { data: StrapiEntity<Technology>[] };
   category: { data: StrapiEntity<Category> };

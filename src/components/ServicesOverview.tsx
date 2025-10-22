@@ -16,6 +16,7 @@ export default function ServicesOverview({ services, showAll = false }: Services
   // Fallback services if Strapi data is not available
   const fallbackServices: Service[] = [
     {
+      id: 1,
       title: 'Web Development',
       description: 'Modern, responsive web applications built with the latest technologies and best practices.',
       longDescription: '',
@@ -25,6 +26,7 @@ export default function ServicesOverview({ services, showAll = false }: Services
       slug: 'web-development',
     },
     {
+      id: 2,
       title: 'Mobile Apps',
       description: 'Native and cross-platform mobile applications for iOS and Android devices.',
       longDescription: '',
@@ -34,6 +36,7 @@ export default function ServicesOverview({ services, showAll = false }: Services
       slug: 'mobile-development',
     },
     {
+      id: 3,
       title: 'Enterprise Solutions',
       description: 'Scalable enterprise software solutions tailored to your specific business needs.',
       longDescription: '',

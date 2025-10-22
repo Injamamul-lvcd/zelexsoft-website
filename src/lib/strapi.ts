@@ -11,7 +11,7 @@ const strapiApi = axios.create({
   timeout: 10000, // 10 seconds
   headers: {
     'Content-Type': 'application/json',
-    ...(process.env.STRAPI_API_TOKEN && {
+    ...(process.env.STRAPI_API_TOKEN && process.env.STRAPI_API_TOKEN !== 'your-strapi-api-token-here' && {
       Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
     }),
   },
@@ -83,6 +83,11 @@ export async function fetchFromStrapi<T>(
   params?: Record<string, any>,
   config?: AxiosRequestConfig
 ): Promise<StrapiResponse<T>> {
+  // If Strapi is disabled, throw an error to trigger fallback
+  if (process.env.DISABLE_STRAPI === 'true') {
+    throw new Error('Strapi is disabled - using fallback data');
+  }
+
   try {
     const response = await retryRequest(() =>
       strapiApi.get(`/api/${endpoint}`, { params, ...config })
@@ -319,7 +324,7 @@ export async function getStaticData<T>(
   } catch (error) {
     console.error(`Error in getStaticData for ${endpoint}:`, error);
     // Return empty data structure for static generation
-    return (Array.isArray(response) ? [] : {}) as T;
+    return [] as T;
   }
 }
 

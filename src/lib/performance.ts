@@ -274,7 +274,7 @@ export function checkPerformanceBudget() {
       imageSize: resources
         .filter(r => r.name.match(/\.(jpg|jpeg|png|gif|webp|avif|svg)$/i))
         .reduce((sum, r) => sum + (r.transferSize || 0), 0),
-      loadTime: navigation.loadEventEnd - navigation.navigationStart,
+      loadTime: navigation.loadEventEnd - navigation.fetchStart,
     };
 
     const budgetStatus = Object.entries(budget).map(([key, budgetValue]) => ({
