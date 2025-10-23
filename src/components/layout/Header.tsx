@@ -32,7 +32,7 @@ export default function Header() {
 
   return (
     <header
-      className="bg-white shadow-sm border-b border-secondary-200 sticky top-0 z-50"
+      className="bg-white/95 backdrop-blur-lg shadow-lg border-b border-secondary-200/50 sticky top-0 z-50 transition-all duration-300"
       onKeyDown={handleKeyDown}
     >
       <nav
@@ -45,16 +45,16 @@ export default function Header() {
           <div className="flex items-center">
             <Link
               href="/"
-              className="flex items-center space-x-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-md p-1"
+              className="flex items-center space-x-3 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-xl p-2 group transition-all duration-300"
               aria-label="Zelexsoft - Go to homepage"
             >
               <div
-                className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"
+                className="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-300"
                 aria-hidden="true"
               >
-                <span className="text-white font-bold text-lg">Z</span>
+                <span className="text-white font-bold text-xl">Z</span>
               </div>
-              <span className="text-xl font-bold text-secondary-900">
+              <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
                 Zelexsoft
               </span>
             </Link>
@@ -70,14 +70,17 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-md px-2 py-1 ${
+                className={`relative text-base font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg px-4 py-2 group ${
                   isActive(item.href)
-                    ? 'text-primary-600 border-b-2 border-primary-600 pb-1'
-                    : 'text-secondary-600 hover:text-primary-600'
+                    ? 'text-primary-600'
+                    : 'text-secondary-700 hover:text-primary-600'
                 }`}
                 aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 {item.name}
+                <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 transform transition-transform duration-300 ${
+                  isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}></span>
               </Link>
             ))}
           </nav>
@@ -86,7 +89,7 @@ export default function Header() {
           <div className="hidden md:flex items-center">
             <Link
               href="/contact"
-              className="btn-primary focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              className="bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
               aria-label="Get started with Zelexsoft services"
             >
               Get Started

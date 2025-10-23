@@ -107,20 +107,26 @@ export async function fetchFromStrapi<T>(
       );
     }
 
-    // Re-throw with enhanced error information
-    const enhancedError = new Error(strapiError.message);
+    // Create a more descriptive error for fallback handling
+    const enhancedError = new Error(`Strapi API Error: ${strapiError.message}`);
     (enhancedError as any).status = strapiError.status;
     (enhancedError as any).details = strapiError.details;
+    (enhancedError as any).isStrapiError = true;
     throw enhancedError;
   }
 }
 
 // Enhanced API functions with proper typing and error handling
 export async function getServices() {
-  return getStaticData<any[]>('services', {
-    populate: ['technologies'],
-    sort: ['createdAt:desc'],
-  });
+  try {
+    return await getStaticData<any[]>('services', {
+      populate: ['technologies'],
+      sort: ['createdAt:desc'],
+    });
+  } catch (error) {
+    // Return empty array as fallback
+    return [];
+  }
 }
 
 export async function getService(slug: string) {
@@ -139,11 +145,16 @@ export async function getProjects() {
 }
 
 export async function getFeaturedProjects() {
-  return getStaticData<any[]>('projects', {
-    filters: { featured: { $eq: true } },
-    populate: ['image', 'gallery', 'technologies', 'category'],
-    sort: ['createdAt:desc'],
-  });
+  try {
+    return await getStaticData<any[]>('projects', {
+      filters: { featured: { $eq: true } },
+      populate: ['image', 'gallery', 'technologies', 'category'],
+      sort: ['createdAt:desc'],
+    });
+  } catch (error) {
+    // Return empty array as fallback
+    return [];
+  }
 }
 
 export async function getProject(slug: string) {
@@ -404,7 +415,9 @@ export async function getStaticData<T>(
     const transformed = transformStrapiContent(response);
     return transformMediaUrls(transformed) as T;
   } catch (error) {
-    console.error(`Error in getStaticData for ${endpoint}:`, error);
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`Strapi API unavailable for ${endpoint}, using fallback data`);
+    }
     // Return empty data structure for static generation
     return [] as T;
   }

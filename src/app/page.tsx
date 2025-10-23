@@ -1,5 +1,6 @@
 import HeroSection from '@/components/HeroSection';
 import ServicesOverview from '@/components/ServicesOverview';
+import TechStack from '@/components/TechStack';
 import FeaturedProjects from '@/components/FeaturedProjects';
 import StructuredData from '@/components/StructuredData';
 import { getHomepageData } from '@/lib/strapi';
@@ -22,6 +23,7 @@ export default async function Home() {
       <StructuredData data={structuredData} />
       <HeroSection companyInfo={companyInfo} />
       <ServicesOverview services={services} />
+      <TechStack />
       <FeaturedProjects projects={featuredProjects} />
     </div>
   );

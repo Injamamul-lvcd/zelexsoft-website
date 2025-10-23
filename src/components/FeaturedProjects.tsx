@@ -25,11 +25,11 @@ export default function FeaturedProjects({
   const fallbackProjects: Project[] = [
     {
       id: 1,
-      title: 'E-Commerce Platform',
+      title: 'AI-Powered Analytics Platform',
       description:
-        'A modern e-commerce platform built with Next.js and Stripe integration for seamless online shopping experience.',
+        'Machine learning platform that analyzes business data to provide predictive insights and automated recommendations.',
       longDescription:
-        'A comprehensive e-commerce solution featuring product catalog, shopping cart, secure payment processing, order management, and admin dashboard. Built with modern technologies for optimal performance and user experience.',
+        'A comprehensive AI/ML solution featuring data ingestion, real-time analytics, predictive modeling, and automated decision-making. Built with Python, TensorFlow, and modern cloud infrastructure for scalable performance.',
       image: { data: null },
       gallery: { data: [] },
       technologies: {
@@ -37,9 +37,9 @@ export default function FeaturedProjects({
           {
             id: 1,
             attributes: {
-              name: 'Next.js',
-              slug: 'nextjs',
-              color: '#000000',
+              name: 'Python',
+              slug: 'python',
+              color: '#3776AB',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -47,9 +47,9 @@ export default function FeaturedProjects({
           {
             id: 2,
             attributes: {
-              name: 'TypeScript',
-              slug: 'typescript',
-              color: '#3178C6',
+              name: 'TensorFlow',
+              slug: 'tensorflow',
+              color: '#FF6F00',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -57,9 +57,9 @@ export default function FeaturedProjects({
           {
             id: 3,
             attributes: {
-              name: 'Stripe',
-              slug: 'stripe',
-              color: '#635BFF',
+              name: 'React',
+              slug: 'react',
+              color: '#61DAFB',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -67,9 +67,9 @@ export default function FeaturedProjects({
           {
             id: 4,
             attributes: {
-              name: 'PostgreSQL',
-              slug: 'postgresql',
-              color: '#336791',
+              name: 'AWS',
+              slug: 'aws',
+              color: '#FF9900',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -80,30 +80,30 @@ export default function FeaturedProjects({
         data: {
           id: 1,
           attributes: {
-            name: 'Web Application',
-            slug: 'web-app',
+            name: 'AI/ML Solution',
+            slug: 'ai-ml',
             createdAt: '2024-01-01',
             updatedAt: '2024-01-01',
           },
         },
       },
       outcomes: [
-        'Increased online sales by 150%',
-        'Reduced cart abandonment by 30%',
-        'Improved user experience with 4.8/5 rating',
+        'Improved decision accuracy by 85%',
+        'Reduced analysis time by 90%',
+        'Generated $2M+ in cost savings',
       ],
       projectUrl: 'https://example.com',
-      slug: 'ecommerce-platform',
+      slug: 'ai-analytics-platform',
       featured: true,
       createdAt: '2024-01-01',
     },
     {
       id: 2,
-      title: 'Mobile Banking App',
+      title: 'Cross-Platform Mobile App',
       description:
-        'Secure mobile banking application with biometric authentication and real-time transaction monitoring.',
+        'React Native application for iOS and Android with real-time features and offline capabilities.',
       longDescription:
-        'A comprehensive mobile banking solution with advanced security features, real-time notifications, budget tracking, and seamless money transfers. Designed with user experience and security as top priorities.',
+        'A feature-rich mobile application built with React Native, featuring real-time messaging, offline data sync, push notifications, and seamless user experience across platforms.',
       image: { data: null },
       gallery: { data: [] },
       technologies: {
@@ -141,9 +141,9 @@ export default function FeaturedProjects({
           {
             id: 8,
             attributes: {
-              name: 'AWS',
-              slug: 'aws',
-              color: '#FF9900',
+              name: 'Firebase',
+              slug: 'firebase',
+              color: '#FFCA28',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -162,21 +162,21 @@ export default function FeaturedProjects({
         },
       },
       outcomes: [
-        'Processed $10M+ in transactions',
-        '99.9% uptime achieved',
-        'Bank-grade security implemented',
+        '500K+ downloads in first year',
+        '4.8/5 app store rating',
+        '99.9% crash-free sessions',
       ],
-      slug: 'mobile-banking-app',
+      slug: 'cross-platform-mobile-app',
       featured: true,
       createdAt: '2024-01-02',
     },
     {
       id: 3,
-      title: 'Enterprise CRM System',
+      title: 'Enterprise Java Application',
       description:
-        'Custom CRM system for managing customer relationships, sales pipeline, and business analytics.',
+        'Scalable enterprise solution built with Java Spring Boot and microservices architecture.',
       longDescription:
-        'A powerful enterprise CRM solution with advanced analytics, automated workflows, customer segmentation, and comprehensive reporting. Designed to scale with growing businesses.',
+        'A robust enterprise application featuring microservices architecture, API gateway, distributed caching, and comprehensive monitoring. Built for high availability and scalability.',
       image: { data: null },
       gallery: { data: [] },
       technologies: {
@@ -184,9 +184,9 @@ export default function FeaturedProjects({
           {
             id: 9,
             attributes: {
-              name: 'React',
-              slug: 'react',
-              color: '#61DAFB',
+              name: 'Java',
+              slug: 'java',
+              color: '#ED8B00',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -194,9 +194,9 @@ export default function FeaturedProjects({
           {
             id: 10,
             attributes: {
-              name: 'Python',
-              slug: 'python',
-              color: '#3776AB',
+              name: 'Spring Boot',
+              slug: 'spring-boot',
+              color: '#6DB33F',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -204,9 +204,9 @@ export default function FeaturedProjects({
           {
             id: 11,
             attributes: {
-              name: 'Django',
-              slug: 'django',
-              color: '#092E20',
+              name: 'PostgreSQL',
+              slug: 'postgresql',
+              color: '#336791',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -214,9 +214,9 @@ export default function FeaturedProjects({
           {
             id: 12,
             attributes: {
-              name: 'Redis',
-              slug: 'redis',
-              color: '#DC382D',
+              name: 'Docker',
+              slug: 'docker',
+              color: '#2496ED',
               createdAt: '2024-01-01',
               updatedAt: '2024-01-01',
             },
@@ -235,12 +235,12 @@ export default function FeaturedProjects({
         },
       },
       outcomes: [
-        'Improved sales efficiency by 40%',
-        'Reduced customer response time by 60%',
-        'Automated 80% of routine tasks',
+        'Handles 1M+ transactions/day',
+        'Reduced system downtime by 95%',
+        'Improved performance by 300%',
       ],
-      slug: 'enterprise-crm-system',
-      featured: false,
+      slug: 'enterprise-java-application',
+      featured: true,
       createdAt: '2024-01-03',
     },
   ];
@@ -318,22 +318,31 @@ export default function FeaturedProjects({
 
   return (
     <section
-      className="py-16 lg:py-24 bg-gradient-to-br from-secondary-50 to-primary-50"
+      className="py-20 lg:py-32 bg-gradient-to-br from-white via-primary-50/30 to-accent-50/30 relative overflow-hidden"
       aria-labelledby="projects-heading"
     >
-      <div className="container-custom">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 pattern-dots opacity-20"></div>
+      
+      <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-16 sm:mb-20">
+          <div className="inline-block px-6 py-3 bg-gradient-to-r from-accent-100 to-success-100 rounded-full mb-6">
+            <span className="text-accent-700 font-semibold text-sm uppercase tracking-wider">Our Work</span>
+          </div>
           <h2
             id="projects-heading"
-            className="text-3xl lg:text-4xl font-bold text-secondary-900 mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary-900 mb-6 leading-tight"
           >
-            {showAll ? 'Our Portfolio' : 'Featured Projects'}
+            <span className="block mb-2">{showAll ? 'Complete' : 'Featured'}</span>
+            <span className="bg-gradient-to-r from-accent-600 via-primary-600 to-success-600 bg-clip-text text-transparent">
+              Project Portfolio
+            </span>
           </h2>
-          <p className="text-lg text-secondary-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl lg:text-2xl text-secondary-600 max-w-4xl mx-auto leading-relaxed">
             {showAll
-              ? 'Explore our diverse portfolio of successful projects across various industries and technologies.'
-              : 'Discover some of our most successful projects that showcase our expertise and commitment to excellence.'}
+              ? 'Explore our comprehensive portfolio showcasing innovative solutions across diverse industries and cutting-edge technologies.'
+              : 'Discover our most impactful projects that demonstrate our expertise in delivering exceptional digital solutions.'}
           </p>
         </div>
 
@@ -456,45 +465,47 @@ export default function FeaturedProjects({
           </div>
         )}
 
-        {/* Stats Section */}
+        {/* Enhanced Stats Section */}
         <div
-          className="mt-16 bg-white rounded-2xl p-8 lg:p-12 shadow-lg"
+          className="mt-20 bg-gradient-to-br from-secondary-900 via-primary-900 to-accent-900 rounded-3xl p-8 lg:p-16 shadow-2xl relative overflow-hidden"
           role="region"
           aria-label="Company statistics"
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div
-                className="text-4xl font-bold text-primary-600 mb-2"
-                aria-label="50 plus"
-              >
-                50+
-              </div>
-              <div className="text-secondary-600 font-medium">
-                Projects Completed
-              </div>
+          {/* Background Pattern */}
+          <div className="absolute inset-0 pattern-grid opacity-10"></div>
+          
+          <div className="relative z-10">
+            <div className="text-center mb-12">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4">
+                Proven Track Record
+              </h3>
+              <p className="text-lg text-white/80 max-w-2xl mx-auto">
+                Numbers that speak to our commitment to excellence and client success
+              </p>
             </div>
-            <div>
-              <div
-                className="text-4xl font-bold text-primary-600 mb-2"
-                aria-label="98 percent"
-              >
-                98%
-              </div>
-              <div className="text-secondary-600 font-medium">
-                Client Satisfaction
-              </div>
-            </div>
-            <div>
-              <div
-                className="text-4xl font-bold text-primary-600 mb-2"
-                aria-label="24 hours 7 days"
-              >
-                24/7
-              </div>
-              <div className="text-secondary-600 font-medium">
-                Support Available
-              </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+              {[
+                { number: '100+', label: 'Projects Completed', icon: '🚀', color: 'from-primary-400 to-primary-600' },
+                { number: '98%', label: 'Client Satisfaction', icon: '⭐', color: 'from-accent-400 to-accent-600' },
+                { number: '24/7', label: 'Support Available', icon: '🛡️', color: 'from-success-400 to-success-600' },
+                { number: '5+', label: 'Years Experience', icon: '🏆', color: 'from-orange-400 to-orange-600' },
+              ].map((stat, index) => (
+                <div key={index} className="group">
+                  <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${stat.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300`}>
+                    <span className="text-2xl">{stat.icon}</span>
+                  </div>
+                  <div
+                    className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-white to-primary-200 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300"
+                    aria-label={stat.number}
+                  >
+                    {stat.number}
+                  </div>
+                  <div className="text-white/80 font-semibold text-lg">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
