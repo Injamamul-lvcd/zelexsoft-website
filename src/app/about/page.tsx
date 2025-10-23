@@ -168,17 +168,29 @@ export default async function AboutPage() {
   const displayTeamMembers = teamMembers && teamMembers.length > 0 ? teamMembers : fallbackTeamMembers;
   return (
     <div className="bg-white">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-br from-primary-50 to-secondary-50">
-        <div className="container-custom py-16 lg:py-24">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-secondary-900 mb-6">
-              About Zelexsoft
+      {/* Modern Hero Section */}
+      <div className="relative bg-gradient-to-br from-neutral-50 via-white to-primary-50/30 overflow-hidden">
+        {/* Background Elements */}
+        <div className="absolute inset-0 pattern-dots opacity-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-accent-500/10 to-success-500/10 rounded-full blur-3xl"></div>
+        
+        <div className="relative container-custom py-20 lg:py-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-100/80 to-accent-100/80 backdrop-blur-sm border border-primary-200/50 rounded-full mb-8">
+              <span className="w-2 h-2 bg-primary-500 rounded-full mr-3 animate-pulse"></span>
+              <span className="text-primary-700 font-semibold text-sm uppercase tracking-wider">About Us</span>
+            </div>
+            <h1 className="text-5xl lg:text-6xl font-bold text-neutral-900 mb-8 leading-tight">
+              <span className="block mb-2">Building the</span>
+              <span className="bg-gradient-to-r from-primary-600 via-accent-600 to-success-600 bg-clip-text text-transparent">
+                Future Together
+              </span>
             </h1>
-            <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
+            <p className="text-xl text-neutral-600 leading-relaxed">
               We are a passionate team of software developers, designers, and
               strategists dedicated to creating innovative solutions that drive
-              business success.
+              business success through cutting-edge technology.
             </p>
           </div>
         </div>

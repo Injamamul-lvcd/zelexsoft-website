@@ -69,30 +69,33 @@ export default function ServicesOverview({
 
   return (
     <section
-      className="py-20 lg:py-32 bg-gradient-to-br from-slate-50 via-white to-primary-50 relative overflow-hidden"
+      className="py-24 lg:py-32 bg-gradient-to-br from-neutral-50 via-white to-primary-50/30 relative overflow-hidden"
       aria-labelledby="services-heading"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 pattern-dots opacity-30"></div>
+      {/* Modern Background Elements */}
+      <div className="absolute inset-0 pattern-dots opacity-20"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-accent-500/10 to-success-500/10 rounded-full blur-3xl"></div>
       
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16 sm:mb-20 px-4 sm:px-0">
-          <div className="inline-block px-6 py-3 bg-gradient-to-r from-primary-100 to-accent-100 rounded-full mb-6">
+        <div className="text-center mb-20 px-4 sm:px-0">
+          <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-100/80 to-accent-100/80 backdrop-blur-sm border border-primary-200/50 rounded-full mb-8">
+            <span className="w-2 h-2 bg-primary-500 rounded-full mr-3 animate-pulse"></span>
             <span className="text-primary-700 font-semibold text-sm uppercase tracking-wider">Our Expertise</span>
           </div>
           <h2
             id="services-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary-900 mb-6 leading-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 mb-8 leading-tight"
           >
-            <span className="block">Comprehensive</span>
+            <span className="block mb-2">Next-Generation</span>
             <span className="bg-gradient-to-r from-primary-600 via-accent-600 to-success-600 bg-clip-text text-transparent">
-              Tech Solutions
+              Software Solutions
             </span>
           </h2>
-          <p className="text-lg sm:text-xl lg:text-2xl text-secondary-600 max-w-4xl mx-auto leading-relaxed">
-            From AI-powered applications to scalable enterprise solutions, we deliver 
-            cutting-edge technology that transforms your business vision into reality.
+          <p className="text-xl text-neutral-600 max-w-4xl mx-auto leading-relaxed">
+            We craft intelligent software that drives business transformation. From AI-powered 
+            applications to scalable cloud platforms, we turn complex challenges into elegant solutions.
           </p>
         </div>
 
@@ -135,34 +138,35 @@ export default function ServicesOverview({
         )}
 
         {/* Technology Stack Section */}
-        <div className="mt-16 sm:mt-20">
-          <div className="text-center mb-12">
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-secondary-900 mb-4">
+        <div className="mt-20">
+          <div className="text-center mb-16">
+            <h3 className="text-3xl lg:text-4xl font-bold text-neutral-900 mb-6">
               Powered by Modern Technology
             </h3>
-            <p className="text-lg text-secondary-600 max-w-3xl mx-auto">
-              We leverage the latest technologies and frameworks to build robust, scalable solutions
+            <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+              We leverage cutting-edge technologies and frameworks to build robust, scalable solutions
             </p>
           </div>
           
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
             {[
-              { name: 'React', color: 'from-blue-500 to-cyan-500' },
-              { name: 'Next.js', color: 'from-gray-800 to-gray-900' },
-              { name: 'Node.js', color: 'from-green-500 to-green-600' },
-              { name: 'Python', color: 'from-yellow-500 to-blue-500' },
-              { name: 'Java', color: 'from-orange-500 to-red-500' },
-              { name: 'AI/ML', color: 'from-purple-500 to-pink-500' },
+              { name: 'React', color: 'from-blue-500 to-cyan-500', icon: '⚛️' },
+              { name: 'Next.js', color: 'from-neutral-800 to-neutral-900', icon: '▲' },
+              { name: 'Node.js', color: 'from-green-500 to-green-600', icon: '🟢' },
+              { name: 'Python', color: 'from-yellow-500 to-blue-500', icon: '🐍' },
+              { name: 'Java', color: 'from-orange-500 to-red-500', icon: '☕' },
+              { name: 'AI/ML', color: 'from-purple-500 to-pink-500', icon: '🤖' },
             ].map((tech, index) => (
               <div
                 key={tech.name}
-                className="group text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300"
+                className="group text-center p-6 bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl transform hover:-translate-y-3 transition-all duration-500 border border-neutral-200/60 hover:border-primary-200"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className={`w-16 h-16 mx-auto mb-4 bg-gradient-to-br ${tech.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <span className="text-white font-bold text-lg">{tech.name.charAt(0)}</span>
+                <div className={`w-14 h-14 mx-auto mb-4 bg-gradient-to-br ${tech.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 relative overflow-hidden`}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <span className="text-white text-xl relative z-10">{tech.icon}</span>
                 </div>
-                <h4 className="font-bold text-secondary-900 group-hover:text-primary-600 transition-colors duration-300">
+                <h4 className="font-bold text-neutral-900 group-hover:text-primary-600 transition-colors duration-300">
                   {tech.name}
                 </h4>
               </div>
@@ -171,30 +175,32 @@ export default function ServicesOverview({
         </div>
 
         {/* Why Choose Us Section */}
-        <div className="mt-16 sm:mt-20 bg-gradient-to-br from-primary-900 via-accent-900 to-secondary-900 rounded-3xl p-8 sm:p-12 lg:p-16 mx-4 sm:mx-0 relative overflow-hidden">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 pattern-grid opacity-10"></div>
+        <div className="mt-20 bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 rounded-3xl p-8 lg:p-12 mx-4 sm:mx-0 relative overflow-hidden">
+          {/* Background Elements */}
+          <div className="absolute inset-0 pattern-grid opacity-5"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-accent-500/10 to-success-500/10 rounded-full blur-3xl"></div>
           
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-6">
+              <h3 className="text-3xl lg:text-4xl font-bold text-white mb-6">
                 Why Choose Zelexsoft?
               </h3>
-              <p className="text-lg text-white/80 mb-8 leading-relaxed">
+              <p className="text-lg text-white/90 mb-8 leading-relaxed">
                 We combine cutting-edge technology with deep business understanding to 
                 deliver solutions that drive real results for your organization.
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🚀', title: 'Expert Development Team', desc: 'Skilled professionals with years of experience' },
-                  { icon: '⚡', title: 'Agile Development Process', desc: 'Fast, iterative development with regular feedback' },
-                  { icon: '🛡️', title: '24/7 Support & Maintenance', desc: 'Continuous support to keep your systems running' },
+                  { icon: '🚀', title: 'Expert Development Team', desc: 'Skilled professionals with years of experience in modern technologies' },
+                  { icon: '⚡', title: 'Agile Development Process', desc: 'Fast, iterative development with regular feedback and transparency' },
+                  { icon: '🛡️', title: '24/7 Support & Maintenance', desc: 'Continuous support to keep your systems running smoothly' },
                 ].map((item, index) => (
-                  <div key={index} className="flex items-start space-x-4 p-4 bg-white/10 backdrop-blur-lg rounded-xl border border-white/20">
-                    <div className="text-2xl">{item.icon}</div>
+                  <div key={index} className="flex items-start space-x-4 p-4 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-300 group">
+                    <div className="text-2xl group-hover:scale-110 transition-transform duration-300">{item.icon}</div>
                     <div>
-                      <h4 className="text-lg font-bold text-white mb-1">{item.title}</h4>
-                      <p className="text-white/70 text-sm">{item.desc}</p>
+                      <h4 className="text-lg font-bold text-white mb-1 group-hover:text-primary-300 transition-colors duration-300">{item.title}</h4>
+                      <p className="text-white/80 text-sm">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -202,18 +208,18 @@ export default function ServicesOverview({
             </div>
             
             <div className="text-center lg:text-right">
-              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-6">
+              <div className="grid grid-cols-1 gap-6">
                 {[
-                  { number: '100+', label: 'Projects Completed', icon: '📊' },
-                  { number: '5+', label: 'Years Experience', icon: '🏆' },
-                  { number: '24/7', label: 'Support Available', icon: '🔧' },
+                  { number: '100+', label: 'Projects Completed', icon: '📊', color: 'from-primary-400 to-primary-600' },
+                  { number: '50+', label: 'Happy Clients', icon: '🏆', color: 'from-accent-400 to-accent-600' },
+                  { number: '24/7', label: 'Support Available', icon: '🔧', color: 'from-success-400 to-success-600' },
                 ].map((stat, index) => (
-                  <div key={index} className="glass-card text-center group hover:scale-105 transition-all duration-300">
-                    <div className="text-3xl mb-2">{stat.icon}</div>
-                    <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent mb-2">
+                  <div key={index} className="p-6 bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-500 group hover:scale-105">
+                    <div className="text-3xl mb-3 group-hover:scale-110 transition-transform duration-300">{stat.icon}</div>
+                    <div className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300`}>
                       {stat.number}
                     </div>
-                    <div className="text-white/80 font-medium">
+                    <div className="text-white/90 font-medium">
                       {stat.label}
                     </div>
                   </div>

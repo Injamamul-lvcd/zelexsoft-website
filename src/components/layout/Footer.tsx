@@ -47,57 +47,72 @@ const navigation = {
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary-900" aria-labelledby="footer-heading">
+    <footer className="bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 relative overflow-hidden" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="container-custom py-12 lg:py-16">
+      
+      {/* Background Pattern */}
+      <div className="absolute inset-0 pattern-dots opacity-5"></div>
+      
+      {/* Gradient Orbs */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-to-br from-accent-500/10 to-success-500/10 rounded-full blur-3xl"></div>
+      
+      <div className="relative container-custom py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              <div
-                className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"
-                aria-hidden="true"
-              >
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-600 to-accent-600 rounded-xl flex items-center justify-center shadow-lg">
                 <span className="text-white font-bold text-lg">Z</span>
               </div>
               <span className="text-xl font-bold text-white">Zelexsoft</span>
             </div>
-            <p className="text-secondary-300 mb-6 max-w-md">
-              Professional software development services for modern businesses.
-              We build custom web applications, mobile apps, and enterprise
-              solutions that drive growth and innovation.
+            <p className="text-neutral-300 mb-6 max-w-md leading-relaxed">
+              Next-generation software solutions that transform businesses. 
+              We specialize in AI, cloud-native applications, and scalable enterprise systems.
             </p>
-            <div className="space-y-2">
-              <p className="text-secondary-300">
-                <span className="font-medium text-white">Email:</span>{' '}
-                <a
-                  href="mailto:hello@zelexsoft.com"
-                  className="hover:text-primary-400 transition-colors"
-                >
-                  hello@zelexsoft.com
-                </a>
-              </p>
-              <p className="text-secondary-300">
-                <span className="font-medium text-white">Response Time:</span>{' '}
-                Within 24 hours
-              </p>
+            
+            {/* Contact Info - Simplified */}
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-primary-500/20 rounded-lg flex items-center justify-center">
+                  <svg className="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <a href="mailto:hello@zelexsoft.com" className="text-neutral-300 hover:text-primary-400 transition-colors font-medium">
+                    hello@zelexsoft.com
+                  </a>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-success-500/20 rounded-lg flex items-center justify-center">
+                  <svg className="w-4 h-4 text-success-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-neutral-300">Response within 24 hours</p>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Navigation Links */}
           <div>
-            <h3 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">
-              Navigation
-            </h3>
-            <ul className="space-y-3" role="list">
+            <h3 className="text-base font-bold text-white mb-4">Navigation</h3>
+            <ul className="space-y-2" role="list">
               {navigation.main.map(item => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-secondary-300 hover:text-primary-400 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-secondary-900 rounded-md px-1 py-0.5"
+                    className="text-neutral-300 hover:text-primary-400 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-neutral-900 rounded-lg px-2 py-1 group flex items-center text-sm"
                   >
+                    <span className="w-1 h-1 bg-primary-400 rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                     {item.name}
                   </Link>
                 </li>
@@ -107,16 +122,15 @@ export default function Footer() {
 
           {/* Services Links */}
           <div>
-            <h3 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">
-              Services
-            </h3>
-            <ul className="space-y-3" role="list">
+            <h3 className="text-base font-bold text-white mb-4">Services</h3>
+            <ul className="space-y-2" role="list">
               {navigation.services.map(item => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-secondary-300 hover:text-primary-400 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-secondary-900 rounded-md px-1 py-0.5"
+                    className="text-neutral-300 hover:text-accent-400 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:ring-offset-2 focus:ring-offset-neutral-900 rounded-lg px-2 py-1 group flex items-center text-sm"
                   >
+                    <span className="w-1 h-1 bg-accent-400 rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                     {item.name}
                   </Link>
                 </li>
@@ -126,26 +140,31 @@ export default function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="mt-12 pt-8 border-t border-secondary-800">
+        <div className="mt-12 pt-6 border-t border-neutral-700/50">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex space-x-6 mb-4 md:mb-0" role="list">
+            {/* Social Links */}
+            <div className="flex space-x-3 mb-4 md:mb-0" role="list">
               {navigation.social.map(item => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-secondary-400 hover:text-primary-400 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-secondary-900 rounded-md p-1 touch-target"
+                  className="group p-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-neutral-900 transform hover:scale-110"
                   aria-label={`Follow Zelexsoft on ${item.name} (opens in new window)`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <span className="sr-only">{item.name}</span>
-                  <item.icon className="h-6 w-6" aria-hidden="true" />
+                  <item.icon className="h-4 w-4" aria-hidden="true" />
                 </a>
               ))}
             </div>
-            <p className="text-secondary-400 text-sm">
-              &copy; {new Date().getFullYear()} Zelexsoft. All rights reserved.
-            </p>
+            
+            {/* Copyright */}
+            <div className="text-center md:text-right">
+              <p className="text-neutral-400 text-sm">
+                &copy; {new Date().getFullYear()} Zelexsoft. All rights reserved.
+              </p>
+            </div>
           </div>
         </div>
       </div>

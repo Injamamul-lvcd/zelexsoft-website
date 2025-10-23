@@ -44,21 +44,25 @@ export default function ServiceCard({
   };
 
   const cardClasses = featured
-    ? 'group relative card-gradient hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 h-full flex flex-col overflow-hidden border-2 border-primary-300/50'
-    : 'group relative card hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 h-full flex flex-col overflow-hidden';
+    ? 'group relative card-elevated hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-[1.02] h-full flex flex-col overflow-hidden border-2 border-primary-200/60 bg-gradient-to-br from-white via-primary-50/30 to-accent-50/20'
+    : 'group relative card-elevated hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-[1.02] h-full flex flex-col overflow-hidden';
 
   return (
     <div className={cardClasses}>
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      {/* Animated Background Gradient */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
         <div className={`absolute inset-0 bg-gradient-to-br ${getGradientColors()} opacity-5`}></div>
       </div>
 
+      {/* Floating Background Elements */}
+      <div className="absolute top-4 right-4 w-20 h-20 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
       {/* Service Icon */}
-      <div className="relative z-10">
-        <div className={`w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br ${getGradientColors()} rounded-2xl flex items-center justify-center mx-auto mb-6 sm:mb-8 shadow-lg group-hover:shadow-2xl transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-3`}>
+      <div className="relative z-10 mb-6">
+        <div className={`w-16 h-16 bg-gradient-to-br ${getGradientColors()} rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:shadow-2xl transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-6 relative overflow-hidden`}>
+          <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           <svg
-            className="w-10 h-10 sm:w-12 sm:h-12 text-white"
+            className="w-8 h-8 text-white relative z-10"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -75,12 +79,12 @@ export default function ServiceCard({
       </div>
 
       {/* Service Title */}
-      <h3 className="relative z-10 text-xl sm:text-2xl font-bold mb-4 text-center text-secondary-900 group-hover:text-primary-700 transition-colors duration-300">
+      <h3 className="relative z-10 text-xl font-bold mb-4 text-center text-neutral-900 group-hover:text-primary-700 transition-colors duration-300">
         {service.title}
       </h3>
 
       {/* Service Description */}
-      <p className="relative z-10 text-base sm:text-lg text-secondary-600 text-center mb-6 sm:mb-8 leading-relaxed flex-grow">
+      <p className="relative z-10 text-neutral-600 text-center mb-6 leading-relaxed flex-grow">
         {service.description}
       </p>
 
@@ -140,14 +144,14 @@ export default function ServiceCard({
       <div className="relative z-10 mt-auto pt-6">
         <Link
           href={`/services/${service.slug}`}
-          className={`group/btn block w-full text-center bg-gradient-to-r ${getGradientColors()} text-white py-4 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 overflow-hidden relative`}
+          className={`group/btn block w-full text-center bg-gradient-to-r ${getGradientColors()} text-white py-3 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 overflow-hidden relative`}
           aria-label={`Learn more about ${service.title}`}
         >
-          <span className="absolute inset-0 bg-white opacity-0 group-hover/btn:opacity-20 transition-opacity duration-300"></span>
+          <span className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></span>
           <span className="relative z-10 flex items-center justify-center">
             Learn More
             <svg
-              className="w-5 h-5 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300"
+              className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
