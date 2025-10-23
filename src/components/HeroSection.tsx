@@ -38,18 +38,18 @@ export default function HeroSection({ companyInfo }: HeroSectionProps) {
 
   return (
     <section
-      className="relative min-h-screen bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-800 overflow-hidden flex items-center"
+      className="relative min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 overflow-hidden flex items-center"
       aria-labelledby="hero-heading"
       role="banner"
     >
-      {/* Modern Mesh Background */}
-      <div className="absolute inset-0 gradient-mesh opacity-30"></div>
+      {/* Premium Mesh Background */}
+      <div className="absolute inset-0 gradient-mesh opacity-40"></div>
       
-      {/* Animated Orbs */}
+      {/* Premium Animated Orbs */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute top-1/3 -right-40 w-96 h-96 bg-gradient-to-br from-accent-500/20 to-success-500/20 rounded-full blur-3xl animate-float animation-delay-2000"></div>
-        <div className="absolute -bottom-40 left-1/3 w-72 h-72 bg-gradient-to-br from-success-500/20 to-primary-500/20 rounded-full blur-3xl animate-float animation-delay-4000"></div>
+        <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-blue-500/30 to-purple-500/30 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute top-1/3 -right-40 w-96 h-96 bg-gradient-to-br from-purple-500/30 to-pink-500/30 rounded-full blur-3xl animate-float animation-delay-2000"></div>
+        <div className="absolute -bottom-40 left-1/3 w-72 h-72 bg-gradient-to-br from-emerald-500/30 to-blue-500/30 rounded-full blur-3xl animate-float animation-delay-4000"></div>
       </div>
 
       {/* Grid Pattern Overlay */}
@@ -59,9 +59,9 @@ export default function HeroSection({ companyInfo }: HeroSectionProps) {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column - Content */}
           <div className="text-left">
-            {/* Badge */}
-            <div className="inline-flex items-center px-4 py-2 bg-primary-500/10 border border-primary-500/20 rounded-full text-primary-400 text-sm font-medium mb-8 backdrop-blur-sm">
-              <span className="w-2 h-2 bg-primary-400 rounded-full mr-2 animate-pulse"></span>
+            {/* Premium Badge */}
+            <div className="inline-flex items-center px-6 py-3 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-300 text-sm font-semibold mb-8 backdrop-blur-lg shadow-lg">
+              <span className="w-2 h-2 bg-blue-400 rounded-full mr-3 animate-pulse"></span>
               Trusted by 100+ Companies Worldwide
             </div>
 
@@ -83,13 +83,13 @@ export default function HeroSection({ companyInfo }: HeroSectionProps) {
               cloud-native applications, and scalable enterprise systems that drive real results.
             </p>
 
-            {/* CTA Buttons */}
+            {/* Premium CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
               <Link
                 href="/contact"
-                className="group relative overflow-hidden bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white font-semibold py-4 px-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-primary-500/30 inline-flex items-center justify-center"
+                className="group relative overflow-hidden bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-2xl shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500/30 inline-flex items-center justify-center"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                <span className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                 <span className="relative flex items-center">
                   Start Your Project
                   <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,7 +100,7 @@ export default function HeroSection({ companyInfo }: HeroSectionProps) {
               
               <Link
                 href="/portfolio"
-                className="group bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:border-white/30 font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center"
+                className="group bg-white/15 backdrop-blur-lg border border-white/30 text-white hover:bg-white/25 hover:border-white/40 font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center shadow-lg"
               >
                 <span className="flex items-center">
                   View Our Work
@@ -136,17 +136,17 @@ export default function HeroSection({ companyInfo }: HeroSectionProps) {
               {services.map((service, index) => (
                 <div
                   key={service.name}
-                  className="group relative p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl hover:bg-white/10 hover:border-white/20 transition-all duration-500 transform hover:-translate-y-2 hover:scale-105"
+                  className="group relative p-6 bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl hover:bg-white/15 hover:border-white/30 transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 shadow-lg"
                   style={{ animationDelay: `${index * 0.2}s` }}
                 >
                   <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
                     {service.icon}
                   </div>
-                  <h3 className="text-white font-semibold text-lg mb-2 group-hover:text-primary-400 transition-colors duration-300">
+                  <h3 className="text-white font-semibold text-lg mb-2 group-hover:text-blue-300 transition-colors duration-300">
                     {service.name}
                   </h3>
-                  <div className="w-full h-1 bg-gradient-to-r from-primary-500/20 to-accent-500/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left"></div>
+                  <div className="w-full h-1 bg-gradient-to-r from-blue-500/30 to-purple-500/30 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left"></div>
                   </div>
                 </div>
               ))}
@@ -167,19 +167,19 @@ export default function HeroSection({ companyInfo }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Stats Section */}
+        {/* Premium Stats Section */}
         <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
-            { number: '100+', label: 'Projects Delivered' },
-            { number: '50+', label: 'Happy Clients' },
-            { number: '5+', label: 'Years Experience' },
-            { number: '24/7', label: 'Support Available' }
+            { number: '100+', label: 'Projects Delivered', color: 'from-blue-400 to-blue-600' },
+            { number: '50+', label: 'Happy Clients', color: 'from-purple-400 to-purple-600' },
+            { number: '5+', label: 'Years Experience', color: 'from-pink-400 to-pink-600' },
+            { number: '24/7', label: 'Support Available', color: 'from-emerald-400 to-emerald-600' }
           ].map((stat, index) => (
             <div key={stat.label} className="text-center group">
-              <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+              <div className={`text-3xl md:text-4xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300`}>
                 {stat.number}
               </div>
-              <div className="text-neutral-400 text-sm font-medium">
+              <div className="text-slate-300 text-sm font-medium">
                 {stat.label}
               </div>
             </div>

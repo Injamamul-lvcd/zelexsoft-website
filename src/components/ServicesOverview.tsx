@@ -69,7 +69,7 @@ export default function ServicesOverview({
 
   return (
     <section
-      className="py-24 lg:py-32 bg-gradient-to-br from-neutral-50 via-white to-primary-50/30 relative overflow-hidden"
+      className="py-24 lg:py-32 bg-gradient-to-br from-slate-50 via-blue-50/50 to-purple-50/30 relative overflow-hidden"
       aria-labelledby="services-heading"
     >
       {/* Modern Background Elements */}
@@ -174,19 +174,19 @@ export default function ServicesOverview({
           </div>
         </div>
 
-        {/* Why Choose Us Section */}
-        <div className="mt-20 bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 rounded-3xl p-8 lg:p-12 mx-4 sm:mx-0 relative overflow-hidden">
+        {/* Why Choose Us Section - Premium Dark Theme */}
+        <div className="mt-20 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 rounded-3xl p-8 lg:p-12 mx-4 sm:mx-0 relative overflow-hidden shadow-2xl">
           {/* Background Elements */}
-          <div className="absolute inset-0 pattern-grid opacity-5"></div>
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-accent-500/10 to-success-500/10 rounded-full blur-3xl"></div>
+          <div className="absolute inset-0 pattern-grid opacity-10"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-3xl"></div>
           
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-3xl lg:text-4xl font-bold text-white mb-6">
                 Why Choose Zelexsoft?
               </h3>
-              <p className="text-lg text-white/90 mb-8 leading-relaxed">
+              <p className="text-lg text-slate-200 mb-8 leading-relaxed">
                 We combine cutting-edge technology with deep business understanding to 
                 deliver solutions that drive real results for your organization.
               </p>
@@ -196,11 +196,11 @@ export default function ServicesOverview({
                   { icon: '⚡', title: 'Agile Development Process', desc: 'Fast, iterative development with regular feedback and transparency' },
                   { icon: '🛡️', title: '24/7 Support & Maintenance', desc: 'Continuous support to keep your systems running smoothly' },
                 ].map((item, index) => (
-                  <div key={index} className="flex items-start space-x-4 p-4 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-300 group">
+                  <div key={index} className="flex items-start space-x-4 p-5 bg-white/20 backdrop-blur-lg rounded-2xl border border-white/30 hover:bg-white/25 hover:border-white/40 transition-all duration-300 group shadow-lg">
                     <div className="text-2xl group-hover:scale-110 transition-transform duration-300">{item.icon}</div>
                     <div>
-                      <h4 className="text-lg font-bold text-white mb-1 group-hover:text-primary-300 transition-colors duration-300">{item.title}</h4>
-                      <p className="text-white/80 text-sm">{item.desc}</p>
+                      <h4 className="text-lg font-bold text-white mb-2 group-hover:text-blue-300 transition-colors duration-300">{item.title}</h4>
+                      <p className="text-slate-200 text-sm leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -210,16 +210,16 @@ export default function ServicesOverview({
             <div className="text-center lg:text-right">
               <div className="grid grid-cols-1 gap-6">
                 {[
-                  { number: '100+', label: 'Projects Completed', icon: '📊', color: 'from-primary-400 to-primary-600' },
-                  { number: '50+', label: 'Happy Clients', icon: '🏆', color: 'from-accent-400 to-accent-600' },
-                  { number: '24/7', label: 'Support Available', icon: '🔧', color: 'from-success-400 to-success-600' },
+                  { number: '100+', label: 'Projects Completed', icon: '📊', color: 'from-blue-400 to-blue-600' },
+                  { number: '50+', label: 'Happy Clients', icon: '🏆', color: 'from-purple-400 to-purple-600' },
+                  { number: '24/7', label: 'Support Available', icon: '🔧', color: 'from-pink-400 to-pink-600' },
                 ].map((stat, index) => (
-                  <div key={index} className="p-6 bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-500 group hover:scale-105">
+                  <div key={index} className="p-6 bg-white/20 backdrop-blur-lg rounded-3xl border border-white/30 hover:bg-white/25 hover:border-white/40 transition-all duration-500 group hover:scale-105 shadow-lg">
                     <div className="text-3xl mb-3 group-hover:scale-110 transition-transform duration-300">{stat.icon}</div>
                     <div className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300`}>
                       {stat.number}
                     </div>
-                    <div className="text-white/90 font-medium">
+                    <div className="text-slate-200 font-medium">
                       {stat.label}
                     </div>
                   </div>
