@@ -156,8 +156,8 @@ export async function getProject(slug: string) {
 
 export async function getTeamMembers() {
   return getStaticData<any[]>('team-members', {
-    populate: ['image'],
-    sort: ['order:asc'],
+    populate: ['avatar', 'image', 'skills'],
+    sort: ['order:asc', 'createdAt:desc'],
   });
 }
 

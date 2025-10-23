@@ -100,13 +100,19 @@ export interface Category {
 }
 
 export interface TeamMember {
+  id: number;
   name: string;
-  role: string;
+  position: string; // Standard field name
+  role?: string; // Fallback compatibility
   bio: string;
-  image?: { data: StrapiMedia };
-  expertise: string[];
+  description?: string; // Fallback compatibility
+  avatar?: { data: StrapiMedia }; // Standard field name
+  image?: { data: StrapiMedia }; // Fallback compatibility
+  skills: string[]; // Standard field name
+  expertise?: string[]; // Fallback compatibility
   socialLinks: SocialLink[];
   order: number;
+  isActive: boolean;
 }
 
 export interface SocialLink {
